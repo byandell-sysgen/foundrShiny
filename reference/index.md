@@ -69,6 +69,10 @@
   [`foundrInput()`](https://byandell-sysgen.github.io/foundrShiny/reference/foundrApp.md)
   [`foundrOutput()`](https://byandell-sysgen.github.io/foundrShiny/reference/foundrApp.md)
   : foundr App for foundr package
+- [`foundrEdge`](https://byandell-sysgen.github.io/foundrShiny/reference/foundrEdge.md)
+  : Module Dependency Edges for foundrShiny
+- [`foundrNode`](https://byandell-sysgen.github.io/foundrShiny/reference/foundrNode.md)
+  : Module Dependency Nodes for foundrShiny
 - [`foundrSetup()`](https://byandell-sysgen.github.io/foundrShiny/reference/foundrSetup.md)
   : Setup Data for Foundr App
 - [`mainParApp()`](https://byandell-sysgen.github.io/foundrShiny/reference/mainParApp.md)

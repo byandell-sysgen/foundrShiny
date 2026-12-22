@@ -103,7 +103,52 @@ These create five key `R` objects in the global environment:
 5.  **`customSettings`**: Named list of app settings (help file path,
     condition name, group name, dataset lookup table).
 
-#### Automated Setup via `foundrSetup()` (Recommended)
+### Cloud & Container Deployment (`FounderTools` + `FounderData`)
+
+For production deployments backed by local FST stores or S3-compatible
+object storage (Posit Connect, Docker, or local testing), use the
+study-agnostic templates and `FOUNDER_*` / `AWS_*` environment variable
+configuration documented in
+[FounderTools](https://byandell-sysgen.github.io/FounderTools/)
+(`deploy/posit_connect/` and `deploy/docker/`):
+
+``` r
+
+library(foundrShiny)
+
+# Boot-time FST/S3 store initialization (reads FOUNDER_* / AWS_* env vars)
+FounderData::foundr_config()
+FounderData::prewarm_on_boot()
+store <- FounderData::foundrStore()
+
+ui <- shiny::fluidPage(
+  shiny::titlePanel("Founder Study"),
+  shiny::sidebarLayout(
+    shiny::sidebarPanel(foundrShiny::foundrInput("foundr")),
+    shiny::mainPanel(foundrShiny::foundrOutput("foundr"))
+  )
+)
+
+server <- function(input, output, session) {
+  foundrShiny::foundrServer(
+    "foundr",
+    store = store,
+    customSettings = list(
+      help = "help.md",
+      condition = "diet",
+      group = "module",
+      entrykey = "Founder",
+      dataset = store$datasets
+    )
+  )
+}
+
+shiny::shinyApp(ui, server)
+```
+
+------------------------------------------------------------------------
+
+### Automated Setup via `foundrSetup()` (Legacy & Local Convenience)
 
 In
 [`app.R`](https://github.com/byandell-sysgen/foundrShiny/blob/main/inst/shinyApp/app.R),

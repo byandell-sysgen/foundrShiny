@@ -26,10 +26,6 @@ traitSolosOutput(id)
 
   reactive objects from \`server\`
 
-- input, output, session:
-
-  standard shiny arguments
-
 ## Value
 
 reactive object

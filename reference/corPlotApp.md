@@ -22,17 +22,13 @@ corPlotOutput(id)
 
   reactive inputs from calling modules
 
+- cors_table:
+
+  reactive correlation data frame
+
 - customSettings:
 
   static list of settings
-
-- input, output, session:
-
-  standard shiny arguments
-
-- CorTable:
-
-  reactive data frames
 
 ## Value
 

@@ -38,7 +38,7 @@ contrastGroupOutput(id)
 
   static data frames
 
-- trait_table, traitContast:
+- trait_table, group_table:
 
   reactive data frames
 

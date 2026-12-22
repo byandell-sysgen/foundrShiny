@@ -74,7 +74,8 @@
 <span>  traitModule <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  entry <span class="op">=</span> <span class="fu">shiny</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/shiny/man/reactive.html" class="external-link">reactive</a></span><span class="op">(</span><span class="op">{</span></span>
 <span>     <span class="fl">2</span></span>
-<span> <span class="op">}</span><span class="op">)</span></span>
+<span> <span class="op">}</span><span class="op">)</span>,</span>
+<span>  store <span class="op">=</span> <span class="cn">NULL</span></span>
 <span><span class="op">)</span></span>
 <span></span>
 <span><span class="fu">panelInput</span><span class="op">(</span><span class="va">id</span><span class="op">)</span></span>
@@ -104,6 +105,12 @@
 
 <dt id="arg-entry">entry<a class="anchor" aria-label="anchor" href="#arg-entry"></a></dt>
 <dd><p>reactive entry flag (1 = no show, 2 = show)</p></dd>
+
+
+<dt id="arg-store">store<a class="anchor" aria-label="anchor" href="#arg-store"></a></dt>
+<dd><p>optional [FounderData::foundrStore()] object; when supplied,
+populates any `NULL` `traitData`, `traitSignal`, `traitStats`, and
+`traitModule` arguments.</p></dd>
 
 </dl></div>
     <div class="section level2">

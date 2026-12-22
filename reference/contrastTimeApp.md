@@ -40,6 +40,10 @@ contrastTimeUI(id)
 
   static data frames
 
+- contrastTable:
+
+  reactive contrast table
+
 - customSettings:
 
   list of custom settings

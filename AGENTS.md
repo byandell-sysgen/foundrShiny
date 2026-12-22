@@ -2,9 +2,9 @@
 
 ## Context
 
-- **Repository**: `foundrShiny` (v0.5.4) — Interactive R Shiny web
+- **Repository**: `foundrShiny` (v0.6.2) — Interactive R Shiny web
   applications for multi-parent founder study data analysis (companion
-  to `foundr`).
+  to `foundr` and `FounderData`).
 - **Key Directories**:
   - `R/`: Shiny modules, router logic, and helper functions
     (`foundr_helpers.R`).
@@ -12,9 +12,20 @@
   - `inst/`: Standalone Shiny deployment apps (`inst/shinyApp/`),
     documentation, data files.
   - `data/`: Reference data (`foundrNode.csv`, `foundrEdge.csv`).
+  - `tests/testthat/`: Dual-mode
+    [`shiny::testServer()`](https://rdrr.io/pkg/shiny/man/testServer.html)
+    parity and smoke tests.
 - **Core Runtime Objects**: `traitData`, `traitSignal`, `traitStats`,
   `traitModule`, `customSettings` (loaded via
   [`foundrSetup()`](https://byandell-sysgen.github.io/foundrShiny/reference/foundrSetup.md)).
+  Modules accept either a lazy
+  [`FounderData::foundrStore()`](https://rdrr.io/pkg/FounderData/man/foundrStore.html)
+  (`foundr_store`) object or legacy in-memory data frames/lists via
+  `FounderData::get_*()` accessors.
+- **Storage Boundary**: Keep `foundrShiny` strictly
+  storage-agnostic—never add direct `paws.storage`, `fst`, `data.table`,
+  or `filelock` dependencies; all FST/S3 access goes through
+  `FounderData::*`.
 
 ## Role
 

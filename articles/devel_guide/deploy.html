@@ -233,13 +233,58 @@ mapping traits to co-expression/functional modules.</li>
 settings (help file path, condition name, group name, dataset lookup
 table).</li>
 </ol>
-<div class="section level4">
-<h4 id="automated-setup-via-foundrsetup-recommended">Automated Setup via <code>foundrSetup()</code> (Recommended)<a class="anchor" aria-label="anchor" href="#automated-setup-via-foundrsetup-recommended"></a>
-</h4>
+</div>
+<div class="section level3">
+<h3 id="cloud-container-deployment-foundertools-founderdata">Cloud &amp; Container Deployment (<code>FounderTools</code> +
+<code>FounderData</code>)<a class="anchor" aria-label="anchor" href="#cloud-container-deployment-foundertools-founderdata"></a>
+</h3>
+<p>For production deployments backed by local FST stores or
+S3-compatible object storage (Posit Connect, Docker, or local testing),
+use the study-agnostic templates and <code>FOUNDER_*</code> /
+<code>AWS_*</code> environment variable configuration documented in <a href="https://byandell-sysgen.github.io/FounderTools/" class="external-link">FounderTools</a>
+(<code>deploy/posit_connect/</code> and
+<code>deploy/docker/</code>):</p>
+<div class="sourceCode" id="cb3"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va">foundrShiny</span><span class="op">)</span></span>
+<span></span>
+<span><span class="co"># Boot-time FST/S3 store initialization (reads FOUNDER_* / AWS_* env vars)</span></span>
+<span><span class="fu">FounderData</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/FounderData/man/foundr_config.html" class="external-link">foundr_config</a></span><span class="op">(</span><span class="op">)</span></span>
+<span><span class="fu">FounderData</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/FounderData/man/prewarm_on_boot.html" class="external-link">prewarm_on_boot</a></span><span class="op">(</span><span class="op">)</span></span>
+<span><span class="va">store</span> <span class="op">&lt;-</span> <span class="fu">FounderData</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/FounderData/man/foundrStore.html" class="external-link">foundrStore</a></span><span class="op">(</span><span class="op">)</span></span>
+<span></span>
+<span><span class="va">ui</span> <span class="op">&lt;-</span> <span class="fu">shiny</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/shiny/man/fluidPage.html" class="external-link">fluidPage</a></span><span class="op">(</span></span>
+<span>  <span class="fu">shiny</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/shiny/man/titlePanel.html" class="external-link">titlePanel</a></span><span class="op">(</span><span class="st">"Founder Study"</span><span class="op">)</span>,</span>
+<span>  <span class="fu">shiny</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/shiny/man/sidebarLayout.html" class="external-link">sidebarLayout</a></span><span class="op">(</span></span>
+<span>    <span class="fu">shiny</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/shiny/man/sidebarLayout.html" class="external-link">sidebarPanel</a></span><span class="op">(</span><span class="fu">foundrShiny</span><span class="fu">::</span><span class="fu"><a href="../../reference/foundrApp.html">foundrInput</a></span><span class="op">(</span><span class="st">"foundr"</span><span class="op">)</span><span class="op">)</span>,</span>
+<span>    <span class="fu">shiny</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/shiny/man/sidebarLayout.html" class="external-link">mainPanel</a></span><span class="op">(</span><span class="fu">foundrShiny</span><span class="fu">::</span><span class="fu"><a href="../../reference/foundrApp.html">foundrOutput</a></span><span class="op">(</span><span class="st">"foundr"</span><span class="op">)</span><span class="op">)</span></span>
+<span>  <span class="op">)</span></span>
+<span><span class="op">)</span></span>
+<span></span>
+<span><span class="va">server</span> <span class="op">&lt;-</span> <span class="kw">function</span><span class="op">(</span><span class="va">input</span>, <span class="va">output</span>, <span class="va">session</span><span class="op">)</span> <span class="op">{</span></span>
+<span>  <span class="fu">foundrShiny</span><span class="fu">::</span><span class="fu"><a href="../../reference/foundrApp.html">foundrServer</a></span><span class="op">(</span></span>
+<span>    <span class="st">"foundr"</span>,</span>
+<span>    store <span class="op">=</span> <span class="va">store</span>,</span>
+<span>    customSettings <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span></span>
+<span>      help <span class="op">=</span> <span class="st">"help.md"</span>,</span>
+<span>      condition <span class="op">=</span> <span class="st">"diet"</span>,</span>
+<span>      group <span class="op">=</span> <span class="st">"module"</span>,</span>
+<span>      entrykey <span class="op">=</span> <span class="st">"Founder"</span>,</span>
+<span>      dataset <span class="op">=</span> <span class="va">store</span><span class="op">$</span><span class="va">datasets</span></span>
+<span>    <span class="op">)</span></span>
+<span>  <span class="op">)</span></span>
+<span><span class="op">}</span></span>
+<span></span>
+<span><span class="fu">shiny</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/shiny/man/shinyApp.html" class="external-link">shinyApp</a></span><span class="op">(</span><span class="va">ui</span>, <span class="va">server</span><span class="op">)</span></span></code></pre></div>
+<hr>
+</div>
+<div class="section level3">
+<h3 id="automated-setup-via-foundrsetup-legacy-local-convenience">Automated Setup via <code>foundrSetup()</code> (Legacy &amp; Local
+Convenience)<a class="anchor" aria-label="anchor" href="#automated-setup-via-foundrsetup-legacy-local-convenience"></a>
+</h3>
 <p>In <a href="https://github.com/byandell-sysgen/foundrShiny/blob/main/inst/shinyApp/app.R" class="external-link"><code>app.R</code></a>,
 configure <code><a href="../../reference/foundrSetup.html">foundrSetup()</a></code> with your data location and desired
 data subset:</p>
-<div class="sourceCode" id="cb3"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb4"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va">foundrShiny</span><span class="op">)</span></span>
 <span></span>
 <span><span class="co"># 1. Initialize runtime data objects (with subset of data)</span></span>
@@ -272,14 +317,13 @@ data subset:</p>
 <span><span class="op">}</span></span>
 <span></span>
 <span><span class="fu">shiny</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/shiny/man/shinyApp.html" class="external-link">shinyApp</a></span><span class="op">(</span><span class="va">ui</span>, <span class="va">server</span><span class="op">)</span></span></code></pre></div>
-</div>
 <div class="section level4">
 <h4 id="manual-data-loading-via-setup-r">Manual Data Loading via <code>setup.R</code><a class="anchor" aria-label="anchor" href="#manual-data-loading-via-setup-r"></a>
 </h4>
 <p>If you are running in a custom environment or debugging without
 <code><a href="../../reference/foundrSetup.html">foundrSetup()</a></code>, you can define variables prior to sourcing
 <a href="https://github.com/byandell-sysgen/foundrShiny/blob/main/inst/shinyApp/setup.R" class="external-link"><code>setup.R</code></a>:</p>
-<div class="sourceCode" id="cb4"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb5"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">small</span> <span class="op">&lt;-</span> <span class="cn">FALSE</span>  <span class="co"># Set to FALSE for full dataset (defaults to TRUE if unset)</span></span>
 <span><span class="kw"><a href="https://rdrr.io/r/base/source.html" class="external-link">source</a></span><span class="op">(</span><span class="st">"inst/shinyApp/setup.R"</span><span class="op">)</span></span></code></pre></div>
 <p>If <code>small = TRUE</code>, only the first 2 datasets and the first
@@ -294,7 +338,7 @@ data subset:</p>
 <h4 id="from-rstudio-r-console">From RStudio / R Console<a class="anchor" aria-label="anchor" href="#from-rstudio-r-console"></a>
 </h4>
 <p>Launch directly from the repository root:</p>
-<div class="sourceCode" id="cb5"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb6"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># Run directly using shiny::runApp</span></span>
 <span><span class="fu">shiny</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/shiny/man/runApp.html" class="external-link">runApp</a></span><span class="op">(</span><span class="st">"inst/shinyApp"</span><span class="op">)</span></span></code></pre></div>
 <p>Or open <code>inst/shinyApp/app.R</code> in RStudio and click
@@ -303,7 +347,7 @@ data subset:</p>
 <div class="section level4">
 <h4 id="from-command-line">From Command Line<a class="anchor" aria-label="anchor" href="#from-command-line"></a>
 </h4>
-<div class="sourceCode" id="cb6"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb6-1"><a href="#cb6-1" tabindex="-1"></a><span class="ex">Rscript</span> <span class="at">-e</span> <span class="st">"shiny::runApp('inst/shinyApp', port = 3838, host = '0.0.0.0')"</span></span></code></pre></div>
+<div class="sourceCode" id="cb7"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb7-1"><a href="#cb7-1" tabindex="-1"></a><span class="ex">Rscript</span> <span class="at">-e</span> <span class="st">"shiny::runApp('inst/shinyApp', port = 3838, host = '0.0.0.0')"</span></span></code></pre></div>
 </div>
 </div>
 </div>

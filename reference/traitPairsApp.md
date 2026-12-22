@@ -30,10 +30,6 @@ traitPairsOutput(id)
 
   reactive objects from \`foundrServer\`
 
-- input, output, session:
-
-  standard shiny arguments
-
 ## Value
 
 reactive object for \`traitSolos\`

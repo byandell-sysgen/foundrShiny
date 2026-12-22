@@ -29,6 +29,10 @@ traitOutput(id)
 
   identifier for shiny reactive
 
+- main_par:
+
+  reactive main parameters
+
 - traitData, traitSignal, traitStats:
 
   static data frames

@@ -63,7 +63,7 @@
 
     <div class="section level2">
     <h2 id="ref-usage">Usage<a class="anchor" aria-label="anchor" href="#ref-usage"></a></h2>
-    <div class="sourceCode"><pre class="sourceCode r"><code><span><span class="fu">foundrApp</span><span class="op">(</span><span class="op">)</span></span>
+    <div class="sourceCode"><pre class="sourceCode r"><code><span><span class="fu">foundrApp</span><span class="op">(</span>store <span class="op">=</span> <span class="cn">NULL</span>, customSettings <span class="op">=</span> <span class="cn">NULL</span><span class="op">)</span></span>
 <span></span>
 <span><span class="fu">foundrServer</span><span class="op">(</span></span>
 <span>  <span class="va">id</span>,</span>
@@ -71,7 +71,8 @@
 <span>  traitSignal <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  traitStats <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  customSettings <span class="op">=</span> <span class="cn">NULL</span>,</span>
-<span>  traitModule <span class="op">=</span> <span class="cn">NULL</span></span>
+<span>  traitModule <span class="op">=</span> <span class="cn">NULL</span>,</span>
+<span>  store <span class="op">=</span> <span class="cn">NULL</span></span>
 <span><span class="op">)</span></span>
 <span></span>
 <span><span class="fu">foundrInput</span><span class="op">(</span><span class="va">id</span><span class="op">)</span></span>
@@ -83,16 +84,23 @@
     <h2 id="arguments">Arguments<a class="anchor" aria-label="anchor" href="#arguments"></a></h2>
 
 
-<dl><dt id="arg-id">id<a class="anchor" aria-label="anchor" href="#arg-id"></a></dt>
-<dd><p>identifier for shiny reactive</p></dd>
-
-
-<dt id="arg-traitdata-traitsignal-traitstats-traitmodule">traitData, traitSignal, traitStats, traitModule<a class="anchor" aria-label="anchor" href="#arg-traitdata-traitsignal-traitstats-traitmodule"></a></dt>
-<dd><p>static objects</p></dd>
+<dl><dt id="arg-store">store<a class="anchor" aria-label="anchor" href="#arg-store"></a></dt>
+<dd><p>optional [FounderData::foundrStore()] object; when supplied,
+populates any `NULL` `traitData`, `traitSignal`, `traitStats`, and
+`traitModule` arguments.</p></dd>
 
 
 <dt id="arg-customsettings">customSettings<a class="anchor" aria-label="anchor" href="#arg-customsettings"></a></dt>
 <dd><p>list of custom settings</p></dd>
+
+
+<dt id="arg-id">id<a class="anchor" aria-label="anchor" href="#arg-id"></a></dt>
+<dd><p>identifier for shiny reactive</p></dd>
+
+
+<dt id="arg-traitdata-traitsignal-traitstats-traitmodule">traitData, traitSignal, traitStats, traitModule<a class="anchor" aria-label="anchor" href="#arg-traitdata-traitsignal-traitstats-traitmodule"></a></dt>
+<dd><p>static objects or a
+[FounderData::foundrStore()] (`foundr_store`) object</p></dd>
 
 </dl></div>
 

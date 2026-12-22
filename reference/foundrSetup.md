@@ -1,6 +1,8 @@
 # Setup Data for Foundr App
 
-Setup Data for Foundr App
+Initializes runtime data objects in \`globalenv()\` either from a lazy
+\[FounderData::foundrStore()\] (\`use_store = TRUE\`, default) or from
+legacy monolithic \`.rds\` files (\`use_store = FALSE\`).
 
 ## Usage
 
@@ -9,7 +11,8 @@ foundrSetup(
   data_instance = c("Liver", "Trait"),
   data_subset = NULL,
   custom_settings = TRUE,
-  dirpath = file.path("~", "founder_diet_study", "HarmonizedData")
+  dirpath = NULL,
+  use_store = TRUE
 )
 ```
 
@@ -17,7 +20,7 @@ foundrSetup(
 
 - data_instance:
 
-  type of data
+  type of data (used when \`use_store = FALSE\`)
 
 - data_subset:
 
@@ -25,12 +28,22 @@ foundrSetup(
 
 - custom_settings:
 
-  setup custom if \`TRUE\`
+  setup custom settings if \`TRUE\`
 
 - dirpath:
 
-  path to data directory
+  path to data directory (for \`use_store = FALSE\`, or fallback for
+  \`FOUNDER_DATA_ROOT\` when \`use_store = TRUE\` and
+  \`FOUNDER_DATA_ROOT\` is unset)
+
+- use_store:
+
+  logical; if \`TRUE\` (default), initialize a lazy
+  \[FounderData::foundrStore()\] via \`FounderData::foundr_config()\`
+  and \`FounderData::prewarm_on_boot()\`; if \`FALSE\`, load legacy
+  \`.rds\` files via \`inst/shinyApp/TraitData.R\`.
 
 ## Value
 
-invisible
+Invisibly returns the initialized \`foundr_store\` (when \`use_store =
+TRUE\`) or \`NULL\` (when \`use_store = FALSE\`).

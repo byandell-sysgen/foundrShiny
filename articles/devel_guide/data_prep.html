@@ -401,12 +401,37 @@ time series.</li>
 <hr>
 </div>
 <div class="section level3">
-<h3 id="app-initialization-metadata-appsetup-deploy">4. App Initialization &amp; Metadata (<code>AppSetup/</code> &amp;
-<code>deploy/</code>)<a class="anchor" aria-label="anchor" href="#app-initialization-metadata-appsetup-deploy"></a>
+<h3 id="fst-store-conversion-founderdata-app-initialization">4. FST Store Conversion (<code>FounderData</code>) &amp; App
+Initialization<a class="anchor" aria-label="anchor" href="#fst-store-conversion-founderdata-app-initialization"></a>
 </h3>
-<p><code>foundrShiny</code> applications load datasets via
-<code><a href="../../reference/foundrSetup.html">foundrSetup()</a></code>. Application metadata and setup scripts are
-maintained in <code>AppSetup/</code> and <code>deploy/</code>:</p>
+<p>To serve harmonized datasets lazily from local disk or S3-compatible
+object storage, convert the harmonized <code>traitData</code>,
+<code>traitSignal</code>, <code>traitStats</code>, and optional
+<code>traitModule</code> objects into a standardized FST store using <a href="https://github.com/byandell-sysgen/FounderData" class="external-link"><code>FounderData::foundr_build_fst_store()</code></a>
+(or its CLI wrapper <code>inst/scripts/prepare_foundr_fst.R</code>):</p>
+<div class="sourceCode" id="cb3"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu">FounderData</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/FounderData/man/foundr_build_fst_store.html" class="external-link">foundr_build_fst_store</a></span><span class="op">(</span></span>
+<span>  traitData   <span class="op">=</span> <span class="va">traitData</span>,</span>
+<span>  traitSignal <span class="op">=</span> <span class="va">traitSignal</span>,</span>
+<span>  traitStats  <span class="op">=</span> <span class="va">traitStats</span>,</span>
+<span>  traitModule <span class="op">=</span> <span class="va">traitModule</span>,</span>
+<span>  datasets    <span class="op">=</span> <span class="va">datasets</span>,</span>
+<span>  help_path   <span class="op">=</span> <span class="st">"help.md"</span>,</span>
+<span>  out_dir     <span class="op">=</span> <span class="st">"path/to/fst_store"</span></span>
+<span><span class="op">)</span></span></code></pre></div>
+<p>See the FounderTools documentation at <a href="https://byandell-sysgen.github.io/FounderTools/" class="external-link">FounderTools</a>
+(<code>storage/data_prep.md</code> and
+<code>storage/s3_layout.md</code>) for the full FST store layout, S3
+sync workflow, and <code>FOUNDER_*</code> environment variable
+specifications.</p>
+<div class="section level4">
+<h4 id="legacy-appsetup-deploy-metadata">Legacy <code>AppSetup/</code> &amp; <code>deploy/</code>
+Metadata<a class="anchor" aria-label="anchor" href="#legacy-appsetup-deploy-metadata"></a>
+</h4>
+<p>For legacy <code>.rds</code> setups
+(<code>foundrSetup(..., use_store = FALSE)</code>), application metadata
+and setup scripts are maintained in <code>AppSetup/</code> and
+<code>deploy/</code>:</p>
 <ul>
 <li>
 <strong><code>appSetup.R</code></strong>: Configures runtime
@@ -419,6 +444,7 @@ available dataset names and paths for selection menus.</li>
 Embedded documentation rendered within the Shiny application user
 interface.</li>
 </ul>
+</div>
 </div>
 </div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>

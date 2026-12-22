@@ -40,9 +40,9 @@ traitTableOutput(id)
 
   static objects
 
-- input, output, session:
+- customSettings:
 
-  standard shiny arguments
+  list of custom settings
 
 ## Value
 

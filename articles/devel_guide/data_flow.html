@@ -93,19 +93,112 @@
 <h3 id="runtime-data-initialization-foundrsetup">Runtime Data Initialization (<code>foundrSetup</code>)<a class="anchor" aria-label="anchor" href="#runtime-data-initialization-foundrsetup"></a>
 </h3>
 <p>Before launching server modules or standalone test apps, runtime
-dataset objects are initialized via <code><a href="../../reference/foundrSetup.html">foundrSetup()</a></code>:</p>
+dataset objects are initialized via <code><a href="../../reference/foundrSetup.html">foundrSetup()</a></code>. By
+default (<code>use_store = TRUE</code>), <code><a href="../../reference/foundrSetup.html">foundrSetup()</a></code>
+initializes a lazy <code><a href="https://rdrr.io/pkg/FounderData/man/foundrStore.html" class="external-link">FounderData::foundrStore()</a></code> backed by
+local or S3-hosted FST files; set <code>use_store = FALSE</code> to load
+legacy monolithic <code>.rds</code> files into memory:</p>
 <div class="sourceCode" id="cb1"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="fu"><a href="../../reference/foundrSetup.html">foundrSetup</a></span><span class="op">(</span></span>
-<span>  data_instance <span class="op">=</span> <span class="st">"Liver"</span>,</span>
-<span>  data_subset   <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"Physio"</span>, <span class="st">"MixMod"</span><span class="op">)</span>,</span>
+<code class="sourceCode R"><span><span class="co"># Default lazy FST/S3 mode via FounderData (reads FOUNDER_* / AWS_* env vars)</span></span>
+<span><span class="fu"><a href="../../reference/foundrSetup.html">foundrSetup</a></span><span class="op">(</span></span>
+<span>  data_subset     <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"Physio"</span>, <span class="st">"MixMod"</span><span class="op">)</span>,</span>
 <span>  custom_settings <span class="op">=</span> <span class="cn">TRUE</span>,</span>
-<span>  dirpath       <span class="op">=</span> <span class="st">"~/founder_diet_study/HarmonizedData"</span></span>
+<span>  use_store       <span class="op">=</span> <span class="cn">TRUE</span></span>
+<span><span class="op">)</span></span>
+<span></span>
+<span><span class="co"># Legacy monolithic RDS mode</span></span>
+<span><span class="fu"><a href="../../reference/foundrSetup.html">foundrSetup</a></span><span class="op">(</span></span>
+<span>  data_instance   <span class="op">=</span> <span class="st">"Liver"</span>,</span>
+<span>  data_subset     <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"Physio"</span>, <span class="st">"MixMod"</span><span class="op">)</span>,</span>
+<span>  custom_settings <span class="op">=</span> <span class="cn">TRUE</span>,</span>
+<span>  dirpath         <span class="op">=</span> <span class="st">"~/founder_diet_study/HarmonizedData"</span>,</span>
+<span>  use_store       <span class="op">=</span> <span class="cn">FALSE</span></span>
 <span><span class="op">)</span></span></code></pre></div>
+<div class="section level4">
+<h4 id="dual-mode-data-flow-foundr_store-vs--legacy-objects">Dual-Mode Data Flow (<code>foundr_store</code> vs. Legacy
+Objects)<a class="anchor" aria-label="anchor" href="#dual-mode-data-flow-foundr_store-vs--legacy-objects"></a>
+</h4>
+<p>All <code>foundrShiny</code> server modules remain strictly
+storage-agnostic and accept <strong>either</strong> a
+<code><a href="https://rdrr.io/pkg/FounderData/man/foundrStore.html" class="external-link">FounderData::foundrStore()</a></code> object
+(<code>foundr_store</code>) <strong>or</strong> legacy in-memory data
+frames/lists without changing module signatures. Data access is routed
+through unified <code>FounderData::get_*()</code> accessors:</p>
+<table class="table">
+<colgroup>
+<col width="33%">
+<col width="33%">
+<col width="33%">
+</colgroup>
+<thead><tr class="header">
+<th>Accessor</th>
+<th>
+<code>foundr_store</code> Behavior</th>
+<th>Legacy Object Behavior</th>
+</tr></thead>
+<tbody>
+<tr class="odd">
+<td><code><a href="https://rdrr.io/pkg/FounderData/man/get_dataset_names.html" class="external-link">FounderData::get_dataset_names()</a></code></td>
+<td>Reads pinned <code>manifest.csv</code>
+</td>
+<td><code>unique(x$dataset)</code></td>
+</tr>
+<tr class="even">
+<td><code><a href="https://rdrr.io/pkg/FounderData/man/get_order_terms.html" class="external-link">FounderData::get_order_terms()</a></code></td>
+<td>Reads pinned <code>terms_index.rds</code>
+</td>
+<td><code>unique(x$term)</code></td>
+</tr>
+<tr class="odd">
+<td><code><a href="https://rdrr.io/pkg/FounderData/man/get_timetraits.html" class="external-link">FounderData::get_timetraits()</a></code></td>
+<td>Reads pinned <code>timetraits_index.rds</code>
+</td>
+<td>Computes <code>foundr::timetraitsall(x)</code>
+</td>
+</tr>
+<tr class="even">
+<td><code><a href="https://rdrr.io/pkg/FounderData/man/get_trait_stats.html" class="external-link">FounderData::get_trait_stats()</a></code></td>
+<td>Reads per-dataset <code>Stats.fst</code> (bounded mem cache)</td>
+<td>Filters in-memory <code>traitStats</code>
+</td>
+</tr>
+<tr class="odd">
+<td><code><a href="https://rdrr.io/pkg/FounderData/man/get_trait_signal.html" class="external-link">FounderData::get_trait_signal()</a></code></td>
+<td>Slices <code>Signal.fst</code> via <code>Signal_rows.fst</code> (or
+per-dataset)</td>
+<td>Filters in-memory <code>traitSignal</code>
+</td>
+</tr>
+<tr class="even">
+<td><code><a href="https://rdrr.io/pkg/FounderData/man/get_trait_data.html" class="external-link">FounderData::get_trait_data()</a></code></td>
+<td>Slices <code>Data.fst</code> via <code>Data_rows.fst</code>
+</td>
+<td>Filters in-memory <code>traitData</code>
+</td>
+</tr>
+<tr class="odd">
+<td><code><a href="https://rdrr.io/pkg/FounderData/man/get_trait_module.html" class="external-link">FounderData::get_trait_module()</a></code></td>
+<td>Lazy-loads per-dataset <code>Module.rds</code>
+</td>
+<td>Extracts <code>x[[dataset]]</code>
+</td>
+</tr>
+</tbody>
+</table>
+<p>Hot table reactives (<code>trait_table</code>,
+<code>cors_table</code>, <code>contrast_table</code>) use session-scoped
+<code>shiny::bindCache(..., cache = "session")</code>, and slider inputs
+in <code><a href="../../reference/plotParApp.html">plotParServer()</a></code> (<code>volsd</code>,
+<code>volvert</code>) and <code><a href="../../reference/panelParApp.html">panelParServer()</a></code>
+(<code>height</code>) are debounced by 300 ms via
+<code><a href="https://rdrr.io/pkg/shiny/man/debounce.html" class="external-link">shiny::debounce()</a></code>.</p>
+</div>
 <div class="section level4">
 <h4 id="global-runtime-objects">Global Runtime Objects<a class="anchor" aria-label="anchor" href="#global-runtime-objects"></a>
 </h4>
-<p><code><a href="../../reference/foundrSetup.html">foundrSetup()</a></code> generates five core global objects
-required by module servers:</p>
+<p><code><a href="../../reference/foundrSetup.html">foundrSetup()</a></code> populates five core global objects
+required by module servers (pointing to the <code>foundr_store</code> in
+store mode, or in-memory objects in legacy mode):</p>
 <table class="table">
 <colgroup>
 <col width="33%">
@@ -121,27 +214,32 @@ required by module servers:</p>
 <tr class="odd">
 <td><code>traitData</code></td>
 <td>
-<code>tibble</code> / <code>data.frame</code>
+<code>foundr_store</code> or
+<code>tibble</code>/<code>data.frame</code>
 </td>
 <td>Individual observation measurements</td>
 </tr>
 <tr class="even">
 <td><code>traitSignal</code></td>
 <td>
-<code>tibble</code> / <code>data.frame</code>
+<code>foundr_store</code> or
+<code>tibble</code>/<code>data.frame</code>
 </td>
 <td>Cell means and normalized trait metrics</td>
 </tr>
 <tr class="odd">
 <td><code>traitStats</code></td>
 <td>
-<code>list</code> / <code>tibble</code>
+<code>foundr_store</code> or
+<code>tibble</code>/<code>data.frame</code>
 </td>
 <td>ANOVA estimates and statistical contrast results</td>
 </tr>
 <tr class="even">
 <td><code>traitModule</code></td>
-<td><code>list</code></td>
+<td>
+<code>foundr_store</code> or <code>list</code>
+</td>
 <td>WGCNA module assignments</td>
 </tr>
 <tr class="odd">

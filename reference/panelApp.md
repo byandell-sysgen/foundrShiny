@@ -16,7 +16,8 @@ panelServer(
   traitModule = NULL,
   entry = shiny::reactive({
      2
- })
+ }),
+  store = NULL
 )
 
 panelInput(id)
@@ -45,6 +46,12 @@ panelOutput(id)
 - entry:
 
   reactive entry flag (1 = no show, 2 = show)
+
+- store:
+
+  optional \[FounderData::foundrStore()\] object; when supplied,
+  populates any \`NULL\` \`traitData\`, \`traitSignal\`, \`traitStats\`,
+  and \`traitModule\` arguments.
 
 ## Value
 

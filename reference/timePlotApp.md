@@ -30,10 +30,6 @@ timePlotOutput(id)
 
   reactive object
 
-- responses:
-
-  possible types of responses
-
 ## Value
 
 nothing returned

@@ -1,6 +1,7 @@
 #' Trait Panel App
 #'
 #' @param id identifier for shiny reactive
+#' @param main_par reactive main parameters
 #' @param traitData,traitSignal,traitStats static data frames
 #' @param customSettings list of custom settings
 #'

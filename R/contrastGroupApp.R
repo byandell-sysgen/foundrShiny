@@ -2,7 +2,7 @@
 #'
 #' @param id identifier for shiny reactive
 #' @param panel_par,main_par reactive arguments 
-#' @param trait_table,traitContast reactive data frames
+#' @param trait_table,group_table reactive data frames
 #' @param traitModule static data frames
 #' @param customSettings list of custom settings
 #' @return reactive object 
@@ -43,11 +43,14 @@ contrastGroupApp <- function() {
     contrast_list <- contrastGroupServer("contrast_group", panel_par, main_par,
                                          traitModule, trait_table, group_table)
     
-    keepDatatraits <- reactive({
+    keepDatatraits <- shiny::reactive({
       group <- NULL
       if(shiny::isTruthy(input$group))
         group <- input$group
-      foundr:::keptDatatraits(traitModule, shiny::req(main_par$dataset)[1], group)
+      ds <- shiny::req(main_par$dataset)[1]
+      mod <- FounderData::get_trait_module(traitModule, ds)
+      if(is.null(mod)) return(NULL)
+      foundr:::keptDatatraits(stats::setNames(list(mod), ds), ds, group)
     })
   }
   shiny::shinyApp(ui = ui, server = server)
@@ -91,7 +94,10 @@ contrastGroupServer <- function(id, panel_par, main_par,
     
     # Restrict `traitModule` to datasets in `trait_table()`
     datagroup <- shiny::reactive({
-      traitModule[shiny::req(main_par$dataset[1])]
+      ds <- shiny::req(main_par$dataset)[1]
+      mod <- FounderData::get_trait_module(traitModule, ds)
+      if(is.null(mod)) return(NULL)
+      stats::setNames(list(mod), ds)
     })
     sexes <- c(B = "Both Sexes", F = "Female", M = "Male", C = "Sex Contrast")
     datatraits <- shiny::reactive({

@@ -30,6 +30,8 @@ contrastTimeUI(id)
 
 \item{traitSignal, traitStats}{static data frames}
 
+\item{contrastTable}{reactive contrast table}
+
 \item{customSettings}{list of custom settings}
 }
 \value{

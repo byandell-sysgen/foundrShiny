@@ -33,7 +33,7 @@ contrastGroupOutput(id)
 
 \item{traitModule}{static data frames}
 
-\item{trait_table, traitContast}{reactive data frames}
+\item{trait_table, group_table}{reactive data frames}
 
 \item{customSettings}{list of custom settings}
 }

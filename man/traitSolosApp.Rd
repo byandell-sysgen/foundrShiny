@@ -18,8 +18,6 @@ traitSolosOutput(id)
 \item{panel_par, main_par}{reactive arguments from `server`}
 
 \item{trait_table}{reactive objects from `server`}
-
-\item{input, output, session}{standard shiny arguments}
 }
 \value{
 reactive object

@@ -1,10 +1,10 @@
 #' Trait Table App
 #'
 #' @param id identifier for shiny reactive
-#' @param input,output,session standard shiny arguments
 #' @param panel_par reactive arguments
 #' @param key_trait,rel_traits reactives with trait names
-#' @param traitData,traitSignal static objects 
+#' @param traitData,traitSignal static objects
+#' @param customSettings list of custom settings
 #' @return reactive object
 #' 
 #' @importFrom shiny h3 moduleServer NS radioButtons reactive reactiveVal renderUI req tagList uiOutput
@@ -62,18 +62,20 @@ traitTableServer <- function(id, panel_par, key_trait, rel_traits,
     keyData <- shiny::reactive({
       shiny::req(key_trait())
       
-      foundr::subset_trait_names(traitData, key_trait())
+      FounderData::get_trait_data(traitData, key_trait())
     })
     
     # trait_table Data Frame
     trait_table <- shiny::reactive({
-      foundr::traitSolos(
-        traitData,
-        traitSignal,
-        shiny::req(trait_names()),
-        shiny::req(resp_selection()),
-        shiny::req(panel_par$strains))
-    }, label = "trait_table")
+      tn <- shiny::req(trait_names())
+      resp <- shiny::req(resp_selection())
+      strains <- shiny::req(panel_par$strains)
+      td <- FounderData::get_trait_data(traitData, tn)
+      tsig <- FounderData::get_trait_signal(traitSignal, datatraits = tn)
+      foundr::traitSolos(td, tsig, tn, resp, strains)
+    }, label = "trait_table") |>
+      shiny::bindCache(trait_names(), resp_selection(), panel_par$strains,
+                       cache = "session")
     
     trait_names <- shiny::reactive({
       c(shiny::req(key_trait()), rel_traits())

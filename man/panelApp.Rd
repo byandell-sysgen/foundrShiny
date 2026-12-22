@@ -18,7 +18,8 @@ panelServer(
   traitModule = NULL,
   entry = shiny::reactive({
      2
- })
+ }),
+  store = NULL
 )
 
 panelInput(id)
@@ -35,6 +36,10 @@ panelOutput(id)
 \item{customSettings}{list of custom settings}
 
 \item{entry}{reactive entry flag (1 = no show, 2 = show)}
+
+\item{store}{optional [FounderData::foundrStore()] object; when supplied,
+populates any `NULL` `traitData`, `traitSignal`, `traitStats`, and
+`traitModule` arguments.}
 }
 \value{
 reactive server

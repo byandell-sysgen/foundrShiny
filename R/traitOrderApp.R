@@ -71,18 +71,10 @@ traitOrderServer <- function(id, main_par,
     key_stats <- shiny::reactive({
       if(is.null(traitStats)) return(NULL)
       if(shiny::isTruthy(keepDatatraits())) {
-        dplyr::select(
-          dplyr::filter(
-            tidyr::unite(
-              traitStats,
-              datatraits, dataset, trait, sep = ": ", remove = FALSE),
-            datatraits %in% keepDatatraits()),
-          -datatraits)
+        FounderData::get_trait_stats(traitStats, datatraits = keepDatatraits())
       } else {
         if(shiny::isTruthy(main_par$dataset)) {
-          dplyr::filter(
-            traitStats,
-            .data$dataset %in% main_par$dataset)
+          FounderData::get_trait_stats(traitStats, datasets = main_par$dataset)
         } else {
           NULL
         }

@@ -56,7 +56,7 @@ contrastServer <- function(id, main_par,
     group_table <- contrastTableServer("trait_table", main_par,
       traitSignal, traitStats, customSettings, keepDatatraits)
     stats_time_table <- time_trait_subset(traitStats,
-      timetraitsall(traitSignal))
+      FounderData::get_timetraits(traitSignal))
     time_table <- contrastTableServer("time_table", main_par,
       traitSignal, stats_time_table, customSettings)
     # Contrast over Sex by Trait.
@@ -88,14 +88,16 @@ contrastServer <- function(id, main_par,
     
     timetraits_dataset <- shiny::reactive({
       datasets <- shiny::req(main_par$dataset)
-      foundr::timetraitsall(dplyr::filter(traitSignal, dataset %in% datasets))
+      FounderData::get_timetraits(traitSignal, datasets = datasets)
     })
 
-    keepDatatraits <- reactive({
+    keepDatatraits <- shiny::reactive({
       group <- NULL
       if(shiny::isTruthy(group_list$group)) group <- group_list$group
       dataset <- shiny::req(main_par$dataset)[1]
-      foundr:::keptDatatraits(traitModule, dataset, group)
+      mod <- FounderData::get_trait_module(traitModule, dataset)
+      if(is.null(mod)) return(NULL)
+      foundr:::keptDatatraits(stats::setNames(list(mod), dataset), dataset, group)
     })
     
     # UI Components

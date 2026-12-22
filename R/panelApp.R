@@ -5,6 +5,9 @@
 #' @param traitData,traitSignal,traitStats,traitModule static objects
 #' @param customSettings list of custom settings
 #' @param entry reactive entry flag (1 = no show, 2 = show)
+#' @param store optional [FounderData::foundrStore()] object; when supplied,
+#'   populates any `NULL` `traitData`, `traitSignal`, `traitStats`, and
+#'   `traitModule` arguments.
 #' @return reactive server
 #' 
 #' @importFrom shiny checkboxGroupInput hideTab observeEvent reactive reactiveVal reactiveValues renderUI req showTab updateTabsetPanel
@@ -41,7 +44,18 @@ panelApp <- function(apptitle = "Panel App") {
 panelServer <- function(id,
                    traitData = NULL, traitSignal = NULL, traitStats = NULL,
                    customSettings = NULL, traitModule = NULL,
-                   entry = shiny::reactive({2})) {
+                   entry = shiny::reactive({2}),
+                   store = NULL) {
+  if (!is.null(store)) {
+    if (is.null(traitData))   traitData   <- store
+    if (is.null(traitSignal)) traitSignal <- store
+    if (is.null(traitStats))  traitStats  <- store
+    if (is.null(traitModule)) traitModule <- store
+  } else if (FounderData::is_foundr_store(traitData)) {
+    if (is.null(traitSignal)) traitSignal <- traitData
+    if (is.null(traitStats))  traitStats  <- traitData
+    if (is.null(traitModule)) traitModule <- traitData
+  }
   shiny::moduleServer(id, function(input, output, session) {
     ns <- session$ns
 
@@ -91,7 +105,8 @@ panelServer <- function(id,
     )
     
     # Does project have time data? If not, hide those tabs.
-    has_time_data <- length(timetraitsall(traitSignal) > 0)
+    tt_all <- FounderData::get_timetraits(traitSignal)
+    has_time_data <- !is.null(tt_all) && nrow(tt_all) > 0L
     
     # Side Input
     output$sideInput <- shiny::renderUI({

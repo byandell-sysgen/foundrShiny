@@ -66,7 +66,7 @@ corTableServer <- function(id, main_par,
   shiny::moduleServer(id, function(input, output, session) {
     ns <- session$ns
     
-    datasets <- unique(traitSignal$dataset)
+    datasets <- FounderData::get_dataset_names(traitSignal)
     output$rel_dataset <- shiny::renderUI({
       shiny::selectInput(ns("rel_dataset"), "Related Datasets:",
         datasets, main_par$dataset, multiple = TRUE)
@@ -85,7 +85,8 @@ corTableServer <- function(id, main_par,
       if(!shiny::isTruthy(key_trait())) return(NULL)
       cor_table(key_trait(), traitSignal, "cellmean", 0.0,
                 input$rel_dataset)
-    })
+    }) |>
+      shiny::bindCache(key_trait(), input$rel_dataset, cache = "session")
     
     ##############################################################
     # Return

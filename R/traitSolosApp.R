@@ -1,7 +1,6 @@
 #' Trait Solos App
 #'
 #' @param id identifier for shiny reactive
-#' @param input,output,session standard shiny arguments
 #' @param panel_par,main_par reactive arguments from `server`
 #' @param trait_table reactive objects from `server`
 #' @return reactive object

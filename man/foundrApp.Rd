@@ -7,7 +7,7 @@
 \alias{foundrOutput}
 \title{foundr App for foundr package}
 \usage{
-foundrApp()
+foundrApp(store = NULL, customSettings = NULL)
 
 foundrServer(
   id,
@@ -15,7 +15,8 @@ foundrServer(
   traitSignal = NULL,
   traitStats = NULL,
   customSettings = NULL,
-  traitModule = NULL
+  traitModule = NULL,
+  store = NULL
 )
 
 foundrInput(id)
@@ -23,11 +24,16 @@ foundrInput(id)
 foundrOutput(id)
 }
 \arguments{
-\item{id}{identifier for shiny reactive}
-
-\item{traitData, traitSignal, traitStats, traitModule}{static objects}
+\item{store}{optional [FounderData::foundrStore()] object; when supplied,
+populates any `NULL` `traitData`, `traitSignal`, `traitStats`, and
+`traitModule` arguments.}
 
 \item{customSettings}{list of custom settings}
+
+\item{id}{identifier for shiny reactive}
+
+\item{traitData, traitSignal, traitStats, traitModule}{static objects or a
+[FounderData::foundrStore()] (`foundr_store`) object}
 }
 \description{
 foundr App for foundr package

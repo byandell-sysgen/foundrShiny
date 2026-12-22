@@ -1,9 +1,35 @@
 # Source to setup data for foundr app
 # local variables optional:
+#       use_store: if TRUE, initialize lazy FounderData::foundrStore()
 #       data_subset: subset of dataset column entries in traitData
 #       custom_settings: add customSettings if `TRUE`
-#       data_instance: one of "Trait" or "Liver" (default "Trait")
+#       data_instance: one of "Trait" or "Liver" (default "Trait", legacy RDS mode)
 
+if (exists("use_store") && isTRUE(use_store)) {
+  if (exists("dirpath") && !is.null(dirpath) && nzchar(dirpath) &&
+      !nzchar(Sys.getenv("FOUNDER_DATA_ROOT", ""))) {
+    Sys.setenv(FOUNDER_DATA_ROOT = dirpath)
+    FounderData::foundr_config_refresh()
+  }
+  FounderData::foundr_config()
+  FounderData::prewarm_on_boot()
+  subset_arg <- if (exists("data_subset") && is.character(data_subset)) data_subset else NULL
+  store <- FounderData::foundrStore(data_subset = subset_arg)
+  traitData <- store
+  traitSignal <- store
+  traitStats <- store
+  traitModule <- store
+  if (exists("custom_settings") && isTRUE(custom_settings)) {
+    help_path <- FounderData::local_path("help.md", must_exist = FALSE)
+    customSettings <- list(
+      help = if (!is.null(help_path)) help_path else "help.md",
+      condition = "diet",
+      group = "module",
+      entrykey = "Founder",
+      dataset = store$datasets
+    )
+  }
+} else {
 if(!exists("dirpath")) {
   dirpath <- file.path("~", "founder_diet_study")
   dirpath <- file.path(dirpath, "HarmonizedData")
@@ -59,5 +85,6 @@ if(exists("custom_settings") && custom_settings) {
     group = "module",
     entrykey = "Founder",
     dataset = datasets)
+}
 }
 

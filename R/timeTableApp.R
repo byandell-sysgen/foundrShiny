@@ -45,8 +45,8 @@ timeTableServer <- function(id, panel_par, main_par,
     ns <- session$ns
     
     # Subset Stats to time traits.
-    time_trait_table <- time_trait_subset(traitStats,
-      foundr::timetraitsall(traitSignal))
+    timetrait_all <- FounderData::get_timetraits(traitSignal)
+    time_trait_table <- time_trait_subset(traitStats, timetrait_all)
     # Order Traits by Stats.
     stats_table <- traitOrderServer("stats_table", main_par,
       time_trait_table, customSettings)
@@ -57,7 +57,14 @@ timeTableServer <- function(id, panel_par, main_par,
     # Create time table.
     time_table <- shiny::reactive({
       shiny::req(time_traits$traits, time_traits$time, time_traits$response)
-      foundr::traitTimes(traitData, traitSignal, traitStats,
+      dt_pairs <- resolve_time_datatraits(timetrait_all,
+                                          time_traits$traits,
+                                          time_traits$time)
+      if (is.null(dt_pairs) || !nrow(dt_pairs)) return(NULL)
+      td <- FounderData::get_trait_data(traitData, dt_pairs)
+      tsig <- FounderData::get_trait_signal(traitSignal, datatraits = dt_pairs)
+      tst <- FounderData::get_trait_stats(traitStats, datatraits = dt_pairs)
+      foundr::traitTimes(td, tsig, tst,
         time_traits$traits, time_traits$time, time_traits$response,
         strains = panel_par$strains)
     }, label = "time_table")

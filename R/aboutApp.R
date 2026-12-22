@@ -28,8 +28,25 @@ aboutServer <- function(id, helppath = NULL,
     ns <- session$ns
     
     output$about <- shiny::renderUI({
-      if(!is.null(helppath) && helppath != "" && file.exists(helppath)) {
-        datainfo <- shiny::includeMarkdown(helppath)
+      resolved_help <- NULL
+      if(!is.null(helppath) && nzchar(helppath)) {
+        if(file.exists(helppath)) {
+          resolved_help <- helppath
+        } else {
+          resolved_help <- tryCatch(
+            FounderData::local_path(helppath, must_exist = FALSE),
+            error = function(e) NULL
+          )
+        }
+      }
+      if(is.null(resolved_help)) {
+        resolved_help <- tryCatch(
+          FounderData::local_path("help.md", must_exist = FALSE),
+          error = function(e) NULL
+        )
+      }
+      if(!is.null(resolved_help) && file.exists(resolved_help)) {
+        datainfo <- shiny::includeMarkdown(resolved_help)
       } else {
         datainfo <- shiny::includeMarkdown(
           system.file(file.path("shinyApp", "help.md"), package='foundrShiny'))

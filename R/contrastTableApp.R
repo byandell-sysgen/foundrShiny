@@ -67,10 +67,16 @@ contrastTableServer <- function(id, main_par,
     
     ###############################################################
     shiny::reactive({
-      shiny::req(stats_table())
-      foundr::conditionContrasts(traitSignal, stats_table(), 
-        termname = stats_table()$term[1], rawStats = traitStats)
-    }, label = "stats_table")
+      st <- shiny::req(stats_table())
+      if (!nrow(st)) return(NULL)
+      ds <- unique(as.character(st$dataset))
+      sig <- FounderData::get_trait_signal(traitSignal, datasets = ds)
+      raw_st <- FounderData::get_trait_stats(traitStats, datasets = ds)
+      foundr::conditionContrasts(sig, st,
+        termname = st$term[1], rawStats = raw_st)
+    }, label = "contrast_table") |>
+      shiny::bindCache(main_par$dataset, main_par$order, keepDatatraits(),
+                       cache = "session")
   })
 }
 #' @rdname contrastTableApp

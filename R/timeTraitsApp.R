@@ -40,7 +40,7 @@ timeTraitsApp <- function() {
                                     time_trait_table, customSettings)
     # Subset Stats to time traits.
     time_trait_table <- time_trait_subset(traitStats,
-                                          foundr::timetraitsall(traitSignal))
+                                          FounderData::get_timetraits(traitSignal))
     # Identify Time Traits.
     time_traits <- timeTraitsServer("time_traits",
                                     panel_par, main_par, traitSignal, stats_table)
@@ -61,10 +61,11 @@ timeTraitsServer <- function(id, panel_par, main_par,
     ns <- session$ns
     
     # Identify all Time Traits.
-    timetrait_all <- foundr::timetraitsall(traitSignal)
+    timetrait_all <- FounderData::get_timetraits(traitSignal)
     
     # Inputs
     output$time_units <- shiny::renderUI({
+      if (is.null(timetrait_all) || !nrow(timetrait_all)) return(NULL)
       timeunits <- time_units(timetrait_all)
       
       shiny::selectInput(ns("time_units"), "Time Unit:", timeunits,
@@ -113,6 +114,7 @@ timeTraitsServer <- function(id, panel_par, main_par,
     # Trait Order Criterion.
     timetrait_order <- shiny::reactive({
       out <- timetrait_all
+      if (is.null(out) || !nrow(out)) return(NULL)
       
       if(shiny::isTruthy(traitOrder())) {
         out <- dplyr::filter(

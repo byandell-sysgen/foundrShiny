@@ -92,8 +92,22 @@ plotParServer <- function(id, contrast_table) {
       shiny::checkboxGroupInput(ns("rownames"), "",
         choices = choices, selected = choices, inline = TRUE)
     })
+    volsd_d <- shiny::debounce(shiny::reactive(input$volsd), 300)
+    volvert_d <- shiny::debounce(shiny::reactive(input$volvert), 300)
+    out <- shiny::reactiveValues(
+      ordername = NULL,
+      interact = NULL,
+      rownames = NULL,
+      volsd = NULL,
+      volvert = NULL
+    )
+    shiny::observeEvent(input$ordername, out$ordername <- input$ordername, ignoreNULL = FALSE)
+    shiny::observeEvent(input$interact, out$interact <- input$interact, ignoreNULL = FALSE)
+    shiny::observeEvent(input$rownames, out$rownames <- input$rownames, ignoreNULL = FALSE)
+    shiny::observeEvent(volsd_d(), out$volsd <- volsd_d(), ignoreNULL = FALSE)
+    shiny::observeEvent(volvert_d(), out$volvert <- volvert_d(), ignoreNULL = FALSE)
     ###############################################################
-    input
+    out
   })
 }
 #' @rdname plotParApp

@@ -55,8 +55,21 @@ panelParServer <- function(id, main_par, traitStats = NULL, panel_name = NULL) {
         }
       }
     })
+    height_d <- shiny::debounce(shiny::reactive(input$height), 300)
+    out <- shiny::reactiveValues(
+      strains = NULL,
+      facet = NULL,
+      sex = NULL,
+      table = NULL,
+      height = NULL
+    )
+    shiny::observeEvent(input$strains, out$strains <- input$strains, ignoreNULL = FALSE)
+    shiny::observeEvent(input$facet, out$facet <- input$facet, ignoreNULL = FALSE)
+    shiny::observeEvent(input$sex, out$sex <- input$sex, ignoreNULL = FALSE)
+    shiny::observeEvent(input$table, out$table <- input$table, ignoreNULL = FALSE)
+    shiny::observeEvent(height_d(), out$height <- height_d(), ignoreNULL = FALSE)
     ######################################################################
-    input
+    out
   })
 }
 #' @export

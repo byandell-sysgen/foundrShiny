@@ -32,7 +32,7 @@ traitTableOutput(id)
 
 \item{traitData, traitSignal}{static objects}
 
-\item{input, output, session}{standard shiny arguments}
+\item{customSettings}{list of custom settings}
 }
 \value{
 reactive object

@@ -20,8 +20,6 @@ traitPairsOutput(id)
 \item{trait_names}{reactive with trait names}
 
 \item{trait_table}{reactive objects from `foundrServer`}
-
-\item{input, output, session}{standard shiny arguments}
 }
 \value{
 reactive object for `traitSolos`

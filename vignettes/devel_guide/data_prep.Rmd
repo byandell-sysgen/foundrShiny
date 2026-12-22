@@ -155,9 +155,27 @@ Raw data conversion to harmonized RDS objects is performed by specialized R scri
 
 ---
 
-## 4. App Initialization & Metadata (`AppSetup/` & `deploy/`)
+## 4. FST Store Conversion (`FounderData`) & App Initialization
 
-`foundrShiny` applications load datasets via `foundrSetup()`. Application metadata and setup scripts are maintained in `AppSetup/` and `deploy/`:
+To serve harmonized datasets lazily from local disk or S3-compatible object storage, convert the harmonized `traitData`, `traitSignal`, `traitStats`, and optional `traitModule` objects into a standardized FST store using [`FounderData::foundr_build_fst_store()`](https://github.com/byandell-sysgen/FounderData) (or its CLI wrapper `inst/scripts/prepare_foundr_fst.R`):
+
+```r
+FounderData::foundr_build_fst_store(
+  traitData   = traitData,
+  traitSignal = traitSignal,
+  traitStats  = traitStats,
+  traitModule = traitModule,
+  datasets    = datasets,
+  help_path   = "help.md",
+  out_dir     = "path/to/fst_store"
+)
+```
+
+See the FounderTools documentation at [FounderTools](https://byandell-sysgen.github.io/FounderTools/) (`storage/data_prep.md` and `storage/s3_layout.md`) for the full FST store layout, S3 sync workflow, and `FOUNDER_*` environment variable specifications.
+
+### Legacy `AppSetup/` & `deploy/` Metadata
+
+For legacy `.rds` setups (`foundrSetup(..., use_store = FALSE)`), application metadata and setup scripts are maintained in `AppSetup/` and `deploy/`:
 
 - **`appSetup.R`**: Configures runtime environment, dataset lists, and custom settings.
 - **`datasets.rds`**: Serialized list defining available dataset names and paths for selection menus.

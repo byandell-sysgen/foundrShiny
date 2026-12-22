@@ -1,7 +1,6 @@
 #' Trait Pairs App
 #'
 #' @param id identifier for shiny reactive
-#' @param input,output,session standard shiny arguments
 #' @param panel_par,main_par reactive arguments from `foundrServer`
 #' @param trait_names reactive with trait names
 #' @param trait_table reactive objects from `foundrServer`

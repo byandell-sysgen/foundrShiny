@@ -17,11 +17,9 @@ corPlotOutput(id)
 
 \item{panel_par}{reactive inputs from calling modules}
 
+\item{cors_table}{reactive correlation data frame}
+
 \item{customSettings}{static list of settings}
-
-\item{input, output, session}{standard shiny arguments}
-
-\item{CorTable}{reactive data frames}
 }
 \value{
 reactive object

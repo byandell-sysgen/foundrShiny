@@ -20,8 +20,6 @@ timePlotOutput(id)
 \item{traitSignal}{static object}
 
 \item{time_table}{reactive object}
-
-\item{responses}{possible types of responses}
 }
 \value{
 nothing returned

@@ -28,6 +28,8 @@ traitOutput(id)
 \arguments{
 \item{id}{identifier for shiny reactive}
 
+\item{main_par}{reactive main parameters}
+
 \item{traitData, traitSignal, traitStats}{static data frames}
 
 \item{customSettings}{list of custom settings}

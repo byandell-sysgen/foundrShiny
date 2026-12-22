@@ -1,8 +1,7 @@
 #' Correlation Plot App
 #'
 #' @param id identifier for shiny reactive
-#' @param input,output,session standard shiny arguments
-#' @param CorTable reactive data frames
+#' @param cors_table reactive correlation data frame
 #' @param panel_par reactive inputs from calling modules
 #' @param customSettings static list of settings
 #' @return reactive object

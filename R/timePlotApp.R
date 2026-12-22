@@ -4,7 +4,6 @@
 #' @param panel_par,main_par reactive arguments 
 #' @param traitSignal static object
 #' @param time_table reactive object
-#' @param responses possible types of responses
 #' @return nothing returned
 #'
 #' @importFrom shiny column fluidRow h3 moduleServer NS observeEvent plotOutput radioButtons reactive reactiveVal reactiveValues renderPlot renderUI req selectInput selectizeInput tagList uiOutput updateSelectizeInput

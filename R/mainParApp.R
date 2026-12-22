@@ -29,7 +29,7 @@ mainParServer <- function(id, traitStats = NULL) {
     ns <- session$ns
     
     # Dataset selection.
-    datasets <- unique(traitStats$dataset)
+    datasets <- FounderData::get_dataset_names(traitStats)
     output$dataset <- shiny::renderUI({
       selected <- input$dataset
       shiny::selectInput(ns("dataset"), "Datasets:", datasets, selected,

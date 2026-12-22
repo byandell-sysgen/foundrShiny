@@ -42,8 +42,19 @@ cor_table <- function(key_trait, traitSignal, corterm, mincor = 0,
     return(NULL)
   #    return(dplyr::distinct(object, .data$dataset, .data$trait))
   
-  # Select rows of traitSignal() with Key Trait or Related Datasets.
-  object <- select_data_pairs(traitSignal, key_trait, reldataset)
+  # Select rows of traitSignal with Key Trait or Related Datasets.
+  if (FounderData::is_foundr_store(traitSignal)) {
+    key_ds <- stringr::str_remove(key_trait, ": .*")
+    rel_sig <- FounderData::get_trait_signal(traitSignal, datasets = reldataset)
+    if (all(key_ds %in% reldataset)) {
+      object <- rel_sig
+    } else {
+      key_sig <- FounderData::get_trait_signal(traitSignal, datatraits = key_trait)
+      object <- dplyr::distinct(dplyr::bind_rows(key_sig, rel_sig))
+    }
+  } else {
+    object <- select_data_pairs(traitSignal, key_trait, reldataset)
+  }
   
   # Filter by mincor
   out <- foundr::bestcor(object, key_trait, corterm)
@@ -56,7 +67,9 @@ cor_table <- function(key_trait, traitSignal, corterm, mincor = 0,
 data_traits <- function(traitModule, dataset, sex) {
   if(is.null(traitModule)) return(NULL)
   dataset <- dataset[1]
-  datagroup <- traitModule[dataset]
+  mod <- FounderData::get_trait_module(traitModule, dataset)
+  if(is.null(mod)) return(NULL)
+  datagroup <- stats::setNames(list(mod), dataset)
   if(is_sex_module(datagroup)) {
     out <- unique(datagroup[[dataset]][[sex]]$modules$module)
     sexes <- c(B = "Both Sexes", F = "Female", M = "Male", C = "Sex Contrast")
@@ -224,7 +237,7 @@ mutate_datasets <- function(object, datasets = NULL, undo = FALSE) {
 }
 # Order Choices
 order_choices <- function(traitStats) {
-  p_types <- paste0("p_", unique(traitStats$term))
+  p_types <- paste0("p_", FounderData::get_order_terms(traitStats))
   p_types <- p_types[!(p_types %in% c("p_cellmean", "p_signal", "p_rest", "p_noise", "p_rawSD"))]
   p_types <- stringr::str_remove(p_types, "^p_")
   if("strain:diet" %in% p_types)
@@ -374,22 +387,31 @@ term_stats <- function(object, signal = TRUE, condition_name = NULL,
 }
 # Time Trait Subset
 time_trait_subset <- function(object, timetrait_all) {
-  if(is.null(object) || is.null(timetrait_all))
+  if(is.null(object) || is.null(timetrait_all) || !nrow(timetrait_all))
     return(NULL)
   
-  object <- tidyr::unite(object,
-                         datatraits,
-                         .data$dataset, .data$trait,
-                         remove = FALSE, sep = ": ")
-  timetrait_all <- tidyr::unite(timetrait_all,
-                                datatraits,
-                                .data$dataset, .data$trait,
-                                remove = FALSE, sep = ": ")
-  dplyr::select(
-    dplyr::filter(
-      object,
-      .data$datatraits %in% timetrait_all$datatraits),
-    -datatraits)
+  FounderData::get_trait_stats(object, datatraits = timetrait_all)
+}
+# Resolve untimed time-trait names (e.g. "Physio: weight") to exact (dataset, trait) pairs
+resolve_time_datatraits <- function(timetrait_all, traitnames, timeunit) {
+  if (is.null(timetrait_all) || !nrow(timetrait_all) ||
+      is.null(traitnames) || !length(traitnames)) {
+    return(NULL)
+  }
+  sub_tt <- timetrait_all[timetrait_all$timetrait == timeunit, , drop = FALSE]
+  if (!nrow(sub_tt)) return(NULL)
+
+  root <- as.character(sub_tt$trait)
+  root <- stringr::str_replace(root, "_([0-9]+)_([0-9]+wk)$", "_\\2::")
+  root <- stringr::str_replace(root, "_(AUC|Emax|Tmax|HalfLife)_([0-9]+wk)$", "_\\2::")
+  root <- stringr::str_remove(root, "_[0-9]+wk$")
+  root <- stringr::str_remove(root, "_(Ave|Vmax|Tmax|Slope)$")
+  root <- stringr::str_remove(root, "::$")
+
+  dt_root <- paste(sub_tt$dataset, root, sep = ": ")
+  keep <- dt_root %in% traitnames
+  if (!any(keep)) return(NULL)
+  sub_tt[keep, c("dataset", "trait"), drop = FALSE]
 }
 # Time Units
 time_units <- function(timetrait_all) {

@@ -49,7 +49,7 @@ statsServer <- function(id, main_par, traitStats, customSettings = NULL,
     panel_par <- panelParServer("panel_par", main_par, traitStats, "stats")
     trait_stats <- shiny::reactive({
       shiny::req(main_par$dataset)
-      FounderData::get_trait_stats(traitStats, datasets = main_par$dataset)
+      foundr::get_trait_stats(traitStats, datasets = main_par$dataset)
     })
     stats_list <- contrastPlotServer("contrast_plot", panel_par, main_par,
       trait_stats, customSettings, shiny::reactive("Stats Contrasts"))

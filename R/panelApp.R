@@ -5,7 +5,7 @@
 #' @param traitData,traitSignal,traitStats,traitModule static objects
 #' @param customSettings list of custom settings
 #' @param entry reactive entry flag (1 = no show, 2 = show)
-#' @param store optional [FounderData::foundrStore()] object; when supplied,
+#' @param store optional [foundr::foundrStore()] object; when supplied,
 #'   populates any `NULL` `traitData`, `traitSignal`, `traitStats`, and
 #'   `traitModule` arguments.
 #' @return reactive server
@@ -51,7 +51,7 @@ panelServer <- function(id,
     if (is.null(traitSignal)) traitSignal <- store
     if (is.null(traitStats))  traitStats  <- store
     if (is.null(traitModule)) traitModule <- store
-  } else if (FounderData::is_foundr_store(traitData)) {
+  } else if (foundr::is_foundr_store(traitData)) {
     if (is.null(traitSignal)) traitSignal <- traitData
     if (is.null(traitStats))  traitStats  <- traitData
     if (is.null(traitModule)) traitModule <- traitData
@@ -105,7 +105,7 @@ panelServer <- function(id,
     )
     
     # Does project have time data? If not, hide those tabs.
-    tt_all <- FounderData::get_timetraits(traitSignal)
+    tt_all <- foundr::get_timetraits(traitSignal)
     has_time_data <- !is.null(tt_all) && nrow(tt_all) > 0L
     
     # Side Input

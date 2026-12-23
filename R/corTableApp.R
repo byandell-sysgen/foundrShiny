@@ -66,7 +66,7 @@ corTableServer <- function(id, main_par,
   shiny::moduleServer(id, function(input, output, session) {
     ns <- session$ns
     
-    datasets <- FounderData::get_dataset_names(traitSignal)
+    datasets <- foundr::get_dataset_names(traitSignal)
     output$rel_dataset <- shiny::renderUI({
       shiny::selectInput(ns("rel_dataset"), "Related Datasets:",
         datasets, main_par$dataset, multiple = TRUE)

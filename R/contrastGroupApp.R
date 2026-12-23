@@ -48,7 +48,7 @@ contrastGroupApp <- function() {
       if(shiny::isTruthy(input$group))
         group <- input$group
       ds <- shiny::req(main_par$dataset)[1]
-      mod <- FounderData::get_trait_module(traitModule, ds)
+      mod <- foundr::get_trait_module(traitModule, ds)
       if(is.null(mod)) return(NULL)
       foundr:::keptDatatraits(stats::setNames(list(mod), ds), ds, group)
     })
@@ -95,7 +95,7 @@ contrastGroupServer <- function(id, panel_par, main_par,
     # Restrict `traitModule` to datasets in `trait_table()`
     datagroup <- shiny::reactive({
       ds <- shiny::req(main_par$dataset)[1]
-      mod <- FounderData::get_trait_module(traitModule, ds)
+      mod <- foundr::get_trait_module(traitModule, ds)
       if(is.null(mod)) return(NULL)
       stats::setNames(list(mod), ds)
     })

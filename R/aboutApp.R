@@ -34,14 +34,14 @@ aboutServer <- function(id, helppath = NULL,
           resolved_help <- helppath
         } else {
           resolved_help <- tryCatch(
-            FounderData::local_path(helppath, must_exist = FALSE),
+            foundr::foundr_local_path(helppath, must_exist = FALSE),
             error = function(e) NULL
           )
         }
       }
       if(is.null(resolved_help)) {
         resolved_help <- tryCatch(
-          FounderData::local_path("help.md", must_exist = FALSE),
+          foundr::foundr_local_path("help.md", must_exist = FALSE),
           error = function(e) NULL
         )
       }

@@ -70,8 +70,8 @@ contrastTableServer <- function(id, main_par,
       st <- shiny::req(stats_table())
       if (!nrow(st)) return(NULL)
       ds <- unique(as.character(st$dataset))
-      sig <- FounderData::get_trait_signal(traitSignal, datasets = ds)
-      raw_st <- FounderData::get_trait_stats(traitStats, datasets = ds)
+      sig <- foundr::get_trait_signal(traitSignal, datasets = ds)
+      raw_st <- foundr::get_trait_stats(traitStats, datasets = ds)
       foundr::conditionContrasts(sig, st,
         termname = st$term[1], rawStats = raw_st)
     }, label = "contrast_table") |>

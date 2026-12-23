@@ -2,9 +2,9 @@
 #'
 #' @param id identifier for shiny reactive
 #' @param traitData,traitSignal,traitStats,traitModule static objects or a
-#'   [FounderData::foundrStore()] (`foundr_store`) object
+#'   [foundr::foundrStore()] (`foundr_store`) object
 #' @param customSettings list of custom settings
-#' @param store optional [FounderData::foundrStore()] object; when supplied,
+#' @param store optional [foundr::foundrStore()] object; when supplied,
 #'   populates any `NULL` `traitData`, `traitSignal`, `traitStats`, and
 #'   `traitModule` arguments.
 #' 
@@ -48,7 +48,7 @@ foundrServer <- function(id,
     if (is.null(traitSignal)) traitSignal <- store
     if (is.null(traitStats))  traitStats  <- store
     if (is.null(traitModule)) traitModule <- store
-  } else if (FounderData::is_foundr_store(traitData)) {
+  } else if (foundr::is_foundr_store(traitData)) {
     if (is.null(traitSignal)) traitSignal <- traitData
     if (is.null(traitStats))  traitStats  <- traitData
     if (is.null(traitModule)) traitModule <- traitData

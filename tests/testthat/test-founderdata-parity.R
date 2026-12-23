@@ -1,4 +1,4 @@
-# Dual-mode parity and smoke tests for foundrShiny (legacy in-memory vs FounderData::foundrStore)
+# Dual-mode parity and smoke tests for foundrShiny (legacy in-memory vs foundr::foundrStore)
 
 make_shiny_fixture <- function() {
   strains <- names(foundr::CCcolors)[1:4]
@@ -101,7 +101,7 @@ build_temp_store <- function(fix, dir) {
   help_file <- file.path(dir, "src_help.md")
   writeLines("# Study Help\n\nSynthetic help documentation.", help_file)
   store_dir <- file.path(dir, "fst_store")
-  FounderData::foundr_build_fst_store(
+  foundr::foundr_build_fst_store(
     traitData = fix$traitData,
     traitSignal = fix$traitSignal,
     traitStats = fix$traitStats,
@@ -126,9 +126,9 @@ with_local_store <- function(fix, code) {
       FOUNDER_DATA_SUBSET = ""
     ),
     {
-      on.exit(FounderData::foundr_config_refresh(quiet = TRUE), add = TRUE)
-      FounderData::foundr_config_refresh(quiet = TRUE)
-      store <- FounderData::foundrStore()
+      on.exit(foundr::foundr_config_refresh(quiet = TRUE), add = TRUE)
+      foundr::foundr_config_refresh(quiet = TRUE)
+      store <- foundr::foundrStore()
       force(code(store, store_dir))
     }
   )
@@ -140,8 +140,8 @@ test_that("mainParServer and traitOrderServer match between legacy and foundr_st
   with_local_store(fix, function(store, store_dir) {
     # mainParServer dataset choices & order choices
     expect_equal(
-      FounderData::get_dataset_names(store),
-      FounderData::get_dataset_names(fix$traitStats)
+      foundr::get_dataset_names(store),
+      foundr::get_dataset_names(fix$traitStats)
     )
     expect_equal(
       foundrShiny:::order_choices(store),
@@ -330,7 +330,7 @@ test_that("timeTraitsServer and timeTableServer match between legacy and foundr_
       res_names <- NULL
       main_par <- shiny::reactiveValues(dataset = "Physio", order = "strain")
       panel_par <- shiny::reactiveValues(strains = strains)
-      tt_stats <- foundrShiny:::time_trait_subset(tst, FounderData::get_timetraits(tsig))
+      tt_stats <- foundrShiny:::time_trait_subset(tst, foundr::get_timetraits(tsig))
       shiny::testServer(
         timeTraitsServer,
         args = list(
@@ -354,7 +354,7 @@ test_that("timeTraitsServer and timeTableServer match between legacy and foundr_
     expect_equal(sort(tt_str$order$trait), sort(tt_leg$order$trait))
 
     # timeTableServer parity via resolve_time_datatraits + traitTimes
-    tt_all <- FounderData::get_timetraits(store)
+    tt_all <- foundr::get_timetraits(store)
     dt_pairs <- foundrShiny:::resolve_time_datatraits(tt_all, "Physio: bw", "week")
     expect_equal(sort(dt_pairs$trait), c("bw_4wk", "bw_8wk"))
 
@@ -363,9 +363,9 @@ test_that("timeTraitsServer and timeTableServer match between legacy and foundr_
       "Physio: bw", "week", "cellmean", strains = strains
     )
     times_str <- foundr::traitTimes(
-      FounderData::get_trait_data(store, dt_pairs),
-      FounderData::get_trait_signal(store, datatraits = dt_pairs),
-      FounderData::get_trait_stats(store, datatraits = dt_pairs),
+      foundr::get_trait_data(store, dt_pairs),
+      foundr::get_trait_signal(store, datatraits = dt_pairs),
+      foundr::get_trait_stats(store, datatraits = dt_pairs),
       "Physio: bw", "week", "cellmean", strains = strains
     )
     expect_equal(times_str$traits, times_leg$traits)
@@ -395,14 +395,14 @@ test_that("panelServer, foundrServer, and aboutServer work with foundr_store", {
       foundrServer,
       args = list(store = store),
       {
-        expect_true(FounderData::is_foundr_store(traitData))
-        expect_true(FounderData::is_foundr_store(traitSignal))
-        expect_true(FounderData::is_foundr_store(traitStats))
-        expect_true(FounderData::is_foundr_store(traitModule))
+        expect_true(foundr::is_foundr_store(traitData))
+        expect_true(foundr::is_foundr_store(traitSignal))
+        expect_true(foundr::is_foundr_store(traitStats))
+        expect_true(foundr::is_foundr_store(traitModule))
       }
     )
 
-    # aboutServer resolves help.md via FounderData::local_path()
+    # aboutServer resolves help.md via foundr::foundr_local_path()
     shiny::testServer(
       aboutServer,
       args = list(helppath = "help.md"),

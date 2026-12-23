@@ -1,6 +1,6 @@
 # Source to setup data for foundr app
 # local variables optional:
-#       use_store: if TRUE, initialize lazy FounderData::foundrStore()
+#       use_store: if TRUE, initialize lazy foundr::foundrStore()
 #       data_subset: subset of dataset column entries in traitData
 #       custom_settings: add customSettings if `TRUE`
 #       data_instance: one of "Trait" or "Liver" (default "Trait", legacy RDS mode)
@@ -9,18 +9,18 @@ if (exists("use_store") && isTRUE(use_store)) {
   if (exists("dirpath") && !is.null(dirpath) && nzchar(dirpath) &&
       !nzchar(Sys.getenv("FOUNDER_DATA_ROOT", ""))) {
     Sys.setenv(FOUNDER_DATA_ROOT = dirpath)
-    FounderData::foundr_config_refresh()
+    foundr::foundr_config_refresh()
   }
-  FounderData::foundr_config()
-  FounderData::prewarm_on_boot()
+  foundr::foundr_config()
+  foundr::foundr_prewarm_on_boot()
   subset_arg <- if (exists("data_subset") && is.character(data_subset)) data_subset else NULL
-  store <- FounderData::foundrStore(data_subset = subset_arg)
+  store <- foundr::foundrStore(data_subset = subset_arg)
   traitData <- store
   traitSignal <- store
   traitStats <- store
   traitModule <- store
   if (exists("custom_settings") && isTRUE(custom_settings)) {
-    help_path <- FounderData::local_path("help.md", must_exist = FALSE)
+    help_path <- foundr::foundr_local_path("help.md", must_exist = FALSE)
     customSettings <- list(
       help = if (!is.null(help_path)) help_path else "help.md",
       condition = "diet",

@@ -35,7 +35,7 @@ contrastTimeApp <- function() {
     main_par <- mainParServer("main_par", traitStatsTime)
     # Contrast Time Trait Table
     stats_time_table <- time_trait_subset(traitStats,
-                                          FounderData::get_timetraits(traitSignal))
+                                          foundr::get_timetraits(traitSignal))
     times_table <- contrastTableServer("times_table", main_par,
                                        traitSignal, stats_time_table, customSettings)
     contrast_time <- contrastTimeServer("contrast_time", input, main_par,
@@ -80,8 +80,8 @@ contrastTimeServer <- function(id, panel_par, main_par,
       
       # Convert `contrastTable()` to a `Signal` style data frame.
       contrastSignal <- contrast_signal(contrastTable())
-      st <- if (FounderData::is_foundr_store(traitStats)) {
-        FounderData::get_trait_stats(traitStats, datasets = main_par$dataset)
+      st <- if (foundr::is_foundr_store(traitStats)) {
+        foundr::get_trait_stats(traitStats, datasets = main_par$dataset)
       } else {
         traitStats
       }

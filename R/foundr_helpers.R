@@ -43,13 +43,13 @@ cor_table <- function(key_trait, traitSignal, corterm, mincor = 0,
   #    return(dplyr::distinct(object, .data$dataset, .data$trait))
   
   # Select rows of traitSignal with Key Trait or Related Datasets.
-  if (FounderData::is_foundr_store(traitSignal)) {
+  if (foundr::is_foundr_store(traitSignal)) {
     key_ds <- stringr::str_remove(key_trait, ": .*")
-    rel_sig <- FounderData::get_trait_signal(traitSignal, datasets = reldataset)
+    rel_sig <- foundr::get_trait_signal(traitSignal, datasets = reldataset)
     if (all(key_ds %in% reldataset)) {
       object <- rel_sig
     } else {
-      key_sig <- FounderData::get_trait_signal(traitSignal, datatraits = key_trait)
+      key_sig <- foundr::get_trait_signal(traitSignal, datatraits = key_trait)
       object <- dplyr::distinct(dplyr::bind_rows(key_sig, rel_sig))
     }
   } else {
@@ -67,7 +67,7 @@ cor_table <- function(key_trait, traitSignal, corterm, mincor = 0,
 data_traits <- function(traitModule, dataset, sex) {
   if(is.null(traitModule)) return(NULL)
   dataset <- dataset[1]
-  mod <- FounderData::get_trait_module(traitModule, dataset)
+  mod <- foundr::get_trait_module(traitModule, dataset)
   if(is.null(mod)) return(NULL)
   datagroup <- stats::setNames(list(mod), dataset)
   if(is_sex_module(datagroup)) {
@@ -237,7 +237,7 @@ mutate_datasets <- function(object, datasets = NULL, undo = FALSE) {
 }
 # Order Choices
 order_choices <- function(traitStats) {
-  p_types <- paste0("p_", FounderData::get_order_terms(traitStats))
+  p_types <- paste0("p_", foundr::get_order_terms(traitStats))
   p_types <- p_types[!(p_types %in% c("p_cellmean", "p_signal", "p_rest", "p_noise", "p_rawSD"))]
   p_types <- stringr::str_remove(p_types, "^p_")
   if("strain:diet" %in% p_types)
@@ -390,7 +390,7 @@ time_trait_subset <- function(object, timetrait_all) {
   if(is.null(object) || is.null(timetrait_all) || !nrow(timetrait_all))
     return(NULL)
   
-  FounderData::get_trait_stats(object, datatraits = timetrait_all)
+  foundr::get_trait_stats(object, datatraits = timetrait_all)
 }
 # Resolve untimed time-trait names (e.g. "Physio: weight") to exact (dataset, trait) pairs
 resolve_time_datatraits <- function(timetrait_all, traitnames, timeunit) {

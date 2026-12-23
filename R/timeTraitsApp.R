@@ -40,7 +40,7 @@ timeTraitsApp <- function() {
                                     time_trait_table, customSettings)
     # Subset Stats to time traits.
     time_trait_table <- time_trait_subset(traitStats,
-                                          FounderData::get_timetraits(traitSignal))
+                                          foundr::get_timetraits(traitSignal))
     # Identify Time Traits.
     time_traits <- timeTraitsServer("time_traits",
                                     panel_par, main_par, traitSignal, stats_table)
@@ -61,7 +61,7 @@ timeTraitsServer <- function(id, panel_par, main_par,
     ns <- session$ns
     
     # Identify all Time Traits.
-    timetrait_all <- FounderData::get_timetraits(traitSignal)
+    timetrait_all <- foundr::get_timetraits(traitSignal)
     
     # Inputs
     output$time_units <- shiny::renderUI({

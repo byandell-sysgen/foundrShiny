@@ -1,7 +1,7 @@
 #' Setup Data for Foundr App
 #'
 #' Initializes runtime data objects in `globalenv()` either from a lazy
-#' [FounderData::foundrStore()] (`use_store = TRUE`, default) or from legacy
+#' [foundr::foundrStore()] (`use_store = TRUE`, default) or from legacy
 #' monolithic `.rds` files (`use_store = FALSE`).
 #'
 #' @param data_instance type of data (used when `use_store = FALSE`)
@@ -11,8 +11,8 @@
 #'   for `FOUNDER_DATA_ROOT` when `use_store = TRUE` and `FOUNDER_DATA_ROOT`
 #'   is unset)
 #' @param use_store logical; if `TRUE` (default), initialize a lazy
-#'   [FounderData::foundrStore()] via `FounderData::foundr_config()` and
-#'   `FounderData::prewarm_on_boot()`; if `FALSE`, load legacy `.rds` files
+#'   [foundr::foundrStore()] via `foundr::foundr_config()` and
+#'   `foundr::foundr_prewarm_on_boot()`; if `FALSE`, load legacy `.rds` files
 #'   via `inst/shinyApp/TraitData.R`.
 #'
 #' @return Invisibly returns the initialized `foundr_store` (when
@@ -27,11 +27,11 @@ foundrSetup <- function(data_instance = c("Liver", "Trait"),
     if (!is.null(dirpath) && nzchar(dirpath) &&
         !nzchar(Sys.getenv("FOUNDER_DATA_ROOT", ""))) {
       Sys.setenv(FOUNDER_DATA_ROOT = dirpath)
-      FounderData::foundr_config_refresh()
+      foundr::foundr_config_refresh()
     }
-    FounderData::foundr_config()
-    FounderData::prewarm_on_boot()
-    store <- FounderData::foundrStore(data_subset = data_subset)
+    foundr::foundr_config()
+    foundr::foundr_prewarm_on_boot()
+    store <- foundr::foundrStore(data_subset = data_subset)
 
     assign("traitData",   store, envir = globalenv())
     assign("traitSignal", store, envir = globalenv())
@@ -39,7 +39,7 @@ foundrSetup <- function(data_instance = c("Liver", "Trait"),
     assign("traitModule", store, envir = globalenv())
 
     if (isTRUE(custom_settings)) {
-      help_path <- FounderData::local_path("help.md", must_exist = FALSE)
+      help_path <- foundr::foundr_local_path("help.md", must_exist = FALSE)
       custom_cfg <- list(
         help = if (!is.null(help_path)) help_path else "help.md",
         condition = "diet",

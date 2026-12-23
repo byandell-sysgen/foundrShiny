@@ -62,7 +62,7 @@ traitTableServer <- function(id, panel_par, key_trait, rel_traits,
     keyData <- shiny::reactive({
       shiny::req(key_trait())
       
-      FounderData::get_trait_data(traitData, key_trait())
+      foundr::get_trait_data(traitData, key_trait())
     })
     
     # trait_table Data Frame
@@ -70,8 +70,8 @@ traitTableServer <- function(id, panel_par, key_trait, rel_traits,
       tn <- shiny::req(trait_names())
       resp <- shiny::req(resp_selection())
       strains <- shiny::req(panel_par$strains)
-      td <- FounderData::get_trait_data(traitData, tn)
-      tsig <- FounderData::get_trait_signal(traitSignal, datatraits = tn)
+      td <- foundr::get_trait_data(traitData, tn)
+      tsig <- foundr::get_trait_signal(traitSignal, datatraits = tn)
       foundr::traitSolos(td, tsig, tn, resp, strains)
     }, label = "trait_table") |>
       shiny::bindCache(trait_names(), resp_selection(), panel_par$strains,

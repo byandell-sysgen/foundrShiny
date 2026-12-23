@@ -1,15 +1,15 @@
 # AGENTS.md — foundrShiny
 
 ## Context
-- **Repository**: `foundrShiny` (v0.6.2) — Interactive R Shiny web applications for multi-parent founder study data analysis (companion to `foundr` and `FounderData`).
+- **Repository**: `foundrShiny` (v0.6.2) — Interactive R Shiny web applications for multi-parent founder study data analysis (companion to `foundr`, backed by `byandell/dataStore`).
 - **Key Directories**:
   - `R/`: Shiny modules, router logic, and helper functions (`foundr_helpers.R`).
   - `man/`: Roxygen-generated documentation.
   - `inst/`: Standalone Shiny deployment apps (`inst/shinyApp/`), documentation, data files.
   - `data/`: Reference data (`foundrNode.csv`, `foundrEdge.csv`).
   - `tests/testthat/`: Dual-mode `shiny::testServer()` parity and smoke tests.
-- **Core Runtime Objects**: `traitData`, `traitSignal`, `traitStats`, `traitModule`, `customSettings` (loaded via `foundrSetup()`). Modules accept either a lazy `FounderData::foundrStore()` (`foundr_store`) object or legacy in-memory data frames/lists via `FounderData::get_*()` accessors.
-- **Storage Boundary**: Keep `foundrShiny` strictly storage-agnostic—never add direct `paws.storage`, `fst`, `data.table`, or `filelock` dependencies; all FST/S3 access goes through `FounderData::*`.
+- **Core Runtime Objects**: `traitData`, `traitSignal`, `traitStats`, `traitModule`, `customSettings` (loaded via `foundrSetup()`). Modules accept either a lazy `foundr::foundrStore()` (`foundr_store`) object or legacy in-memory data frames/lists via `foundr::get_*()` accessors.
+- **Storage Boundary**: Keep `foundrShiny` strictly storage-agnostic—never add direct `paws.storage`, `fst`, `data.table`, or `filelock` dependencies; all FST/S3 access goes through `foundr::*` (which delegates to `byandell/dataStore`).
 
 ## Role
 Act as an expert R package developer, bioinformatician, and Shiny systems architect.

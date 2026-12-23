@@ -9,15 +9,14 @@ Authors@R: c(person("Brian S Yandell",
 Depends:
     R (>= 4.2.0)
 Imports:
-    bslib, broom, cowplot, dplyr, DT, FounderData, foundr, ggdendro, ggplot2,
+    bslib, broom, cowplot, dplyr, DT, foundr, ggdendro, ggplot2,
     ggrepel, grDevices, grid, ordr, plotly, purrr, RColorBrewer, readr, readxl,
     rlang, shiny, stats, stringr, tibble, tidyr, tools, utils, zoo
 Suggests:
     testthat (>= 3.0.0),
     withr
 Remotes:
-    byandell-sysgen/foundr,
-    byandell-sysgen/FounderData
+    byandell-sysgen/foundr
 License: GPL-3
 Encoding: UTF-8
 Config/roxygen2/version: 8.1.2

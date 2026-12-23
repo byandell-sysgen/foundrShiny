@@ -18,10 +18,10 @@ knitr::opts_chunk$set(
 
 ## Runtime Data Initialization (`foundrSetup`)
 
-Before launching server modules or standalone test apps, runtime dataset objects are initialized via `foundrSetup()`. By default (`use_store = TRUE`), `foundrSetup()` initializes a lazy `FounderData::foundrStore()` backed by local or S3-hosted FST files; set `use_store = FALSE` to load legacy monolithic `.rds` files into memory:
+Before launching server modules or standalone test apps, runtime dataset objects are initialized via `foundrSetup()`. By default (`use_store = TRUE`), `foundrSetup()` initializes a lazy `foundr::foundrStore()` backed by local or S3-hosted FST files; set `use_store = FALSE` to load legacy monolithic `.rds` files into memory:
 
 ```r
-# Default lazy FST/S3 mode via FounderData (reads FOUNDER_* / AWS_* env vars)
+# Default lazy FST/S3 mode via foundr + dataStore (reads FOUNDER_* / AWS_* env vars)
 foundrSetup(
   data_subset     = c("Physio", "MixMod"),
   custom_settings = TRUE,
@@ -40,17 +40,17 @@ foundrSetup(
 
 ### Dual-Mode Data Flow (`foundr_store` vs. Legacy Objects)
 
-All `foundrShiny` server modules remain strictly storage-agnostic and accept **either** a `FounderData::foundrStore()` object (`foundr_store`) **or** legacy in-memory data frames/lists without changing module signatures. Data access is routed through unified `FounderData::get_*()` accessors:
+All `foundrShiny` server modules remain strictly storage-agnostic and accept **either** a `foundr::foundrStore()` object (`foundr_store`) **or** legacy in-memory data frames/lists without changing module signatures. Data access is routed through unified `foundr::get_*()` accessors:
 
 | Accessor | `foundr_store` Behavior | Legacy Object Behavior |
 |---|---|---|
-| `FounderData::get_dataset_names()` | Reads pinned `manifest.csv` | `unique(x$dataset)` |
-| `FounderData::get_order_terms()` | Reads pinned `terms_index.rds` | `unique(x$term)` |
-| `FounderData::get_timetraits()` | Reads pinned `timetraits_index.rds` | Computes `foundr::timetraitsall(x)` |
-| `FounderData::get_trait_stats()` | Reads per-dataset `Stats.fst` (bounded mem cache) | Filters in-memory `traitStats` |
-| `FounderData::get_trait_signal()` | Slices `Signal.fst` via `Signal_rows.fst` (or per-dataset) | Filters in-memory `traitSignal` |
-| `FounderData::get_trait_data()` | Slices `Data.fst` via `Data_rows.fst` | Filters in-memory `traitData` |
-| `FounderData::get_trait_module()` | Lazy-loads per-dataset `Module.rds` | Extracts `x[[dataset]]` |
+| `foundr::get_dataset_names()` | Reads pinned `manifest.csv` | `unique(x$dataset)` |
+| `foundr::get_order_terms()` | Reads pinned `terms_index.rds` | `unique(x$term)` |
+| `foundr::get_timetraits()` | Reads pinned `timetraits_index.rds` | Computes `foundr::timetraitsall(x)` |
+| `foundr::get_trait_stats()` | Reads per-dataset `Stats.fst` (bounded mem cache) | Filters in-memory `traitStats` |
+| `foundr::get_trait_signal()` | Slices `Signal.fst` via `Signal_rows.fst` (or per-dataset) | Filters in-memory `traitSignal` |
+| `foundr::get_trait_data()` | Slices `Data.fst` via `Data_rows.fst` | Filters in-memory `traitData` |
+| `foundr::get_trait_module()` | Lazy-loads per-dataset `Module.rds` | Extracts `x[[dataset]]` |
 
 Hot table reactives (`trait_table`, `cors_table`, `contrast_table`) use session-scoped `shiny::bindCache(..., cache = "session")`, and slider inputs in `plotParServer()` (`volsd`, `volvert`) and `panelParServer()` (`height`) are debounced by 300 ms via `shiny::debounce()`.
 

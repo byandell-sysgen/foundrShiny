@@ -71,10 +71,10 @@ traitOrderServer <- function(id, main_par,
     key_stats <- shiny::reactive({
       if(is.null(traitStats)) return(NULL)
       if(shiny::isTruthy(keepDatatraits())) {
-        FounderData::get_trait_stats(traitStats, datatraits = keepDatatraits())
+        foundr::get_trait_stats(traitStats, datatraits = keepDatatraits())
       } else {
         if(shiny::isTruthy(main_par$dataset)) {
-          FounderData::get_trait_stats(traitStats, datasets = main_par$dataset)
+          foundr::get_trait_stats(traitStats, datasets = main_par$dataset)
         } else {
           NULL
         }

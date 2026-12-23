@@ -37,7 +37,7 @@ panelOutput(id)
 
 \item{entry}{reactive entry flag (1 = no show, 2 = show)}
 
-\item{store}{optional [FounderData::foundrStore()] object; when supplied,
+\item{store}{optional [foundr::foundrStore()] object; when supplied,
 populates any `NULL` `traitData`, `traitSignal`, `traitStats`, and
 `traitModule` arguments.}
 }

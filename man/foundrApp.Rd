@@ -24,7 +24,7 @@ foundrInput(id)
 foundrOutput(id)
 }
 \arguments{
-\item{store}{optional [FounderData::foundrStore()] object; when supplied,
+\item{store}{optional [foundr::foundrStore()] object; when supplied,
 populates any `NULL` `traitData`, `traitSignal`, `traitStats`, and
 `traitModule` arguments.}
 
@@ -33,7 +33,7 @@ populates any `NULL` `traitData`, `traitSignal`, `traitStats`, and
 \item{id}{identifier for shiny reactive}
 
 \item{traitData, traitSignal, traitStats, traitModule}{static objects or a
-[FounderData::foundrStore()] (`foundr_store`) object}
+[foundr::foundrStore()] (`foundr_store`) object}
 }
 \description{
 foundr App for foundr package

@@ -1,8 +1,8 @@
 # Setup Data for Foundr App
 
 Initializes runtime data objects in \`globalenv()\` either from a lazy
-\[FounderData::foundrStore()\] (\`use_store = TRUE\`, default) or from
-legacy monolithic \`.rds\` files (\`use_store = FALSE\`).
+\[foundr::foundrStore()\] (\`use_store = TRUE\`, default) or from legacy
+monolithic \`.rds\` files (\`use_store = FALSE\`).
 
 ## Usage
 
@@ -39,8 +39,8 @@ foundrSetup(
 - use_store:
 
   logical; if \`TRUE\` (default), initialize a lazy
-  \[FounderData::foundrStore()\] via \`FounderData::foundr_config()\`
-  and \`FounderData::prewarm_on_boot()\`; if \`FALSE\`, load legacy
+  \[foundr::foundrStore()\] via \`foundr::foundr_config()\` and
+  \`foundr::foundr_prewarm_on_boot()\`; if \`FALSE\`, load legacy
   \`.rds\` files via \`inst/shinyApp/TraitData.R\`.
 
 ## Value

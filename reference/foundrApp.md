@@ -26,9 +26,9 @@ foundrOutput(id)
 
 - store:
 
-  optional \[FounderData::foundrStore()\] object; when supplied,
-  populates any \`NULL\` \`traitData\`, \`traitSignal\`, \`traitStats\`,
-  and \`traitModule\` arguments.
+  optional \[foundr::foundrStore()\] object; when supplied, populates
+  any \`NULL\` \`traitData\`, \`traitSignal\`, \`traitStats\`, and
+  \`traitModule\` arguments.
 
 - customSettings:
 
@@ -40,5 +40,5 @@ foundrOutput(id)
 
 - traitData, traitSignal, traitStats, traitModule:
 
-  static objects or a \[FounderData::foundrStore()\] (\`foundr_store\`)
+  static objects or a \[foundr::foundrStore()\] (\`foundr_store\`)
   object

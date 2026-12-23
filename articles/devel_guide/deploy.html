@@ -235,8 +235,8 @@ table).</li>
 </ol>
 </div>
 <div class="section level3">
-<h3 id="cloud-container-deployment-foundertools-founderdata">Cloud &amp; Container Deployment (<code>FounderTools</code> +
-<code>FounderData</code>)<a class="anchor" aria-label="anchor" href="#cloud-container-deployment-foundertools-founderdata"></a>
+<h3 id="cloud-container-deployment-foundertools-foundr-datastore">Cloud &amp; Container Deployment (<code>FounderTools</code> +
+<code>foundr</code> + <code>dataStore</code>)<a class="anchor" aria-label="anchor" href="#cloud-container-deployment-foundertools-foundr-datastore"></a>
 </h3>
 <p>For production deployments backed by local FST stores or
 S3-compatible object storage (Posit Connect, Docker, or local testing),
@@ -248,9 +248,9 @@ use the study-agnostic templates and <code>FOUNDER_*</code> /
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va">foundrShiny</span><span class="op">)</span></span>
 <span></span>
 <span><span class="co"># Boot-time FST/S3 store initialization (reads FOUNDER_* / AWS_* env vars)</span></span>
-<span><span class="fu">FounderData</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/FounderData/man/foundr_config.html" class="external-link">foundr_config</a></span><span class="op">(</span><span class="op">)</span></span>
-<span><span class="fu">FounderData</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/FounderData/man/prewarm_on_boot.html" class="external-link">prewarm_on_boot</a></span><span class="op">(</span><span class="op">)</span></span>
-<span><span class="va">store</span> <span class="op">&lt;-</span> <span class="fu">FounderData</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/FounderData/man/foundrStore.html" class="external-link">foundrStore</a></span><span class="op">(</span><span class="op">)</span></span>
+<span><span class="fu">foundr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/foundr/man/foundr_config.html" class="external-link">foundr_config</a></span><span class="op">(</span><span class="op">)</span></span>
+<span><span class="fu">foundr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/foundr/man/foundr_prewarm_on_boot.html" class="external-link">foundr_prewarm_on_boot</a></span><span class="op">(</span><span class="op">)</span></span>
+<span><span class="va">store</span> <span class="op">&lt;-</span> <span class="fu">foundr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/foundr/man/foundrStore.html" class="external-link">foundrStore</a></span><span class="op">(</span><span class="op">)</span></span>
 <span></span>
 <span><span class="va">ui</span> <span class="op">&lt;-</span> <span class="fu">shiny</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/shiny/man/fluidPage.html" class="external-link">fluidPage</a></span><span class="op">(</span></span>
 <span>  <span class="fu">shiny</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/shiny/man/titlePanel.html" class="external-link">titlePanel</a></span><span class="op">(</span><span class="st">"Founder Study"</span><span class="op">)</span>,</span>

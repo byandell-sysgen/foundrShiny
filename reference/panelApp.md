@@ -49,9 +49,9 @@ panelOutput(id)
 
 - store:
 
-  optional \[FounderData::foundrStore()\] object; when supplied,
-  populates any \`NULL\` \`traitData\`, \`traitSignal\`, \`traitStats\`,
-  and \`traitModule\` arguments.
+  optional \[foundr::foundrStore()\] object; when supplied, populates
+  any \`NULL\` \`traitData\`, \`traitSignal\`, \`traitStats\`, and
+  \`traitModule\` arguments.
 
 ## Value
 

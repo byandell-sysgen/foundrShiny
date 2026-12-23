@@ -103,7 +103,7 @@ These create five key `R` objects in the global environment:
 5.  **`customSettings`**: Named list of app settings (help file path,
     condition name, group name, dataset lookup table).
 
-### Cloud & Container Deployment (`FounderTools` + `FounderData`)
+### Cloud & Container Deployment (`FounderTools` + `foundr` + `dataStore`)
 
 For production deployments backed by local FST stores or S3-compatible
 object storage (Posit Connect, Docker, or local testing), use the
@@ -117,9 +117,9 @@ configuration documented in
 library(foundrShiny)
 
 # Boot-time FST/S3 store initialization (reads FOUNDER_* / AWS_* env vars)
-FounderData::foundr_config()
-FounderData::prewarm_on_boot()
-store <- FounderData::foundrStore()
+foundr::foundr_config()
+foundr::foundr_prewarm_on_boot()
+store <- foundr::foundrStore()
 
 ui <- shiny::fluidPage(
   shiny::titlePanel("Founder Study"),

@@ -4,7 +4,7 @@
 
 - **Repository**: `foundrShiny` (v0.6.2) — Interactive R Shiny web
   applications for multi-parent founder study data analysis (companion
-  to `foundr` and `FounderData`).
+  to `foundr`, backed by `byandell/dataStore`).
 - **Key Directories**:
   - `R/`: Shiny modules, router logic, and helper functions
     (`foundr_helpers.R`).
@@ -19,13 +19,13 @@
   `traitModule`, `customSettings` (loaded via
   [`foundrSetup()`](https://byandell-sysgen.github.io/foundrShiny/reference/foundrSetup.md)).
   Modules accept either a lazy
-  [`FounderData::foundrStore()`](https://rdrr.io/pkg/FounderData/man/foundrStore.html)
+  [`foundr::foundrStore()`](https://rdrr.io/pkg/foundr/man/foundrStore.html)
   (`foundr_store`) object or legacy in-memory data frames/lists via
-  `FounderData::get_*()` accessors.
+  `foundr::get_*()` accessors.
 - **Storage Boundary**: Keep `foundrShiny` strictly
   storage-agnostic—never add direct `paws.storage`, `fst`, `data.table`,
-  or `filelock` dependencies; all FST/S3 access goes through
-  `FounderData::*`.
+  or `filelock` dependencies; all FST/S3 access goes through `foundr::*`
+  (which delegates to `byandell/dataStore`).
 
 ## Role
 

@@ -10,13 +10,13 @@ objects are initialized via
 By default (`use_store = TRUE`),
 [`foundrSetup()`](https://byandell-sysgen.github.io/foundrShiny/reference/foundrSetup.md)
 initializes a lazy
-[`FounderData::foundrStore()`](https://rdrr.io/pkg/FounderData/man/foundrStore.html)
+[`foundr::foundrStore()`](https://rdrr.io/pkg/foundr/man/foundrStore.html)
 backed by local or S3-hosted FST files; set `use_store = FALSE` to load
 legacy monolithic `.rds` files into memory:
 
 ``` r
 
-# Default lazy FST/S3 mode via FounderData (reads FOUNDER_* / AWS_* env vars)
+# Default lazy FST/S3 mode via foundr + dataStore (reads FOUNDER_* / AWS_* env vars)
 foundrSetup(
   data_subset     = c("Physio", "MixMod"),
   custom_settings = TRUE,
@@ -37,20 +37,20 @@ foundrSetup(
 
 All `foundrShiny` server modules remain strictly storage-agnostic and
 accept **either** a
-[`FounderData::foundrStore()`](https://rdrr.io/pkg/FounderData/man/foundrStore.html)
+[`foundr::foundrStore()`](https://rdrr.io/pkg/foundr/man/foundrStore.html)
 object (`foundr_store`) **or** legacy in-memory data frames/lists
 without changing module signatures. Data access is routed through
-unified `FounderData::get_*()` accessors:
+unified `foundr::get_*()` accessors:
 
 | Accessor | `foundr_store` Behavior | Legacy Object Behavior |
 |----|----|----|
-| [`FounderData::get_dataset_names()`](https://rdrr.io/pkg/FounderData/man/get_dataset_names.html) | Reads pinned `manifest.csv` | `unique(x$dataset)` |
-| [`FounderData::get_order_terms()`](https://rdrr.io/pkg/FounderData/man/get_order_terms.html) | Reads pinned `terms_index.rds` | `unique(x$term)` |
-| [`FounderData::get_timetraits()`](https://rdrr.io/pkg/FounderData/man/get_timetraits.html) | Reads pinned `timetraits_index.rds` | Computes `foundr::timetraitsall(x)` |
-| [`FounderData::get_trait_stats()`](https://rdrr.io/pkg/FounderData/man/get_trait_stats.html) | Reads per-dataset `Stats.fst` (bounded mem cache) | Filters in-memory `traitStats` |
-| [`FounderData::get_trait_signal()`](https://rdrr.io/pkg/FounderData/man/get_trait_signal.html) | Slices `Signal.fst` via `Signal_rows.fst` (or per-dataset) | Filters in-memory `traitSignal` |
-| [`FounderData::get_trait_data()`](https://rdrr.io/pkg/FounderData/man/get_trait_data.html) | Slices `Data.fst` via `Data_rows.fst` | Filters in-memory `traitData` |
-| [`FounderData::get_trait_module()`](https://rdrr.io/pkg/FounderData/man/get_trait_module.html) | Lazy-loads per-dataset `Module.rds` | Extracts `x[[dataset]]` |
+| [`foundr::get_dataset_names()`](https://rdrr.io/pkg/foundr/man/get_dataset_names.html) | Reads pinned `manifest.csv` | `unique(x$dataset)` |
+| [`foundr::get_order_terms()`](https://rdrr.io/pkg/foundr/man/get_order_terms.html) | Reads pinned `terms_index.rds` | `unique(x$term)` |
+| [`foundr::get_timetraits()`](https://rdrr.io/pkg/foundr/man/get_timetraits.html) | Reads pinned `timetraits_index.rds` | Computes `foundr::timetraitsall(x)` |
+| [`foundr::get_trait_stats()`](https://rdrr.io/pkg/foundr/man/get_trait_stats.html) | Reads per-dataset `Stats.fst` (bounded mem cache) | Filters in-memory `traitStats` |
+| [`foundr::get_trait_signal()`](https://rdrr.io/pkg/foundr/man/get_trait_signal.html) | Slices `Signal.fst` via `Signal_rows.fst` (or per-dataset) | Filters in-memory `traitSignal` |
+| [`foundr::get_trait_data()`](https://rdrr.io/pkg/foundr/man/get_trait_data.html) | Slices `Data.fst` via `Data_rows.fst` | Filters in-memory `traitData` |
+| [`foundr::get_trait_module()`](https://rdrr.io/pkg/foundr/man/get_trait_module.html) | Lazy-loads per-dataset `Module.rds` | Extracts `x[[dataset]]` |
 
 Hot table reactives (`trait_table`, `cors_table`, `contrast_table`) use
 session-scoped `shiny::bindCache(..., cache = "session")`, and slider

@@ -401,16 +401,16 @@ time series.</li>
 <hr>
 </div>
 <div class="section level3">
-<h3 id="fst-store-conversion-founderdata-app-initialization">4. FST Store Conversion (<code>FounderData</code>) &amp; App
-Initialization<a class="anchor" aria-label="anchor" href="#fst-store-conversion-founderdata-app-initialization"></a>
+<h3 id="fst-store-conversion-foundr-datastore-app-initialization">4. FST Store Conversion (<code>foundr</code> +
+<code>dataStore</code>) &amp; App Initialization<a class="anchor" aria-label="anchor" href="#fst-store-conversion-foundr-datastore-app-initialization"></a>
 </h3>
 <p>To serve harmonized datasets lazily from local disk or S3-compatible
 object storage, convert the harmonized <code>traitData</code>,
 <code>traitSignal</code>, <code>traitStats</code>, and optional
-<code>traitModule</code> objects into a standardized FST store using <a href="https://github.com/byandell-sysgen/FounderData" class="external-link"><code>FounderData::foundr_build_fst_store()</code></a>
+<code>traitModule</code> objects into a standardized FST store using <a href="https://github.com/byandell-sysgen/foundr" class="external-link"><code>foundr::foundr_build_fst_store()</code></a>
 (or its CLI wrapper <code>inst/scripts/prepare_foundr_fst.R</code>):</p>
 <div class="sourceCode" id="cb3"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="fu">FounderData</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/FounderData/man/foundr_build_fst_store.html" class="external-link">foundr_build_fst_store</a></span><span class="op">(</span></span>
+<code class="sourceCode R"><span><span class="fu">foundr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/foundr/man/foundr_build_fst_store.html" class="external-link">foundr_build_fst_store</a></span><span class="op">(</span></span>
 <span>  traitData   <span class="op">=</span> <span class="va">traitData</span>,</span>
 <span>  traitSignal <span class="op">=</span> <span class="va">traitSignal</span>,</span>
 <span>  traitStats  <span class="op">=</span> <span class="va">traitStats</span>,</span>

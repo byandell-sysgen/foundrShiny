@@ -169,18 +169,18 @@ specialized R scripts in `HarmonizedData/R/`:
 
 ------------------------------------------------------------------------
 
-### 4. FST Store Conversion (`FounderData`) & App Initialization
+### 4. FST Store Conversion (`foundr` + `dataStore`) & App Initialization
 
 To serve harmonized datasets lazily from local disk or S3-compatible
 object storage, convert the harmonized `traitData`, `traitSignal`,
 `traitStats`, and optional `traitModule` objects into a standardized FST
 store using
-[`FounderData::foundr_build_fst_store()`](https://github.com/byandell-sysgen/FounderData)
+[`foundr::foundr_build_fst_store()`](https://github.com/byandell-sysgen/foundr)
 (or its CLI wrapper `inst/scripts/prepare_foundr_fst.R`):
 
 ``` r
 
-FounderData::foundr_build_fst_store(
+foundr::foundr_build_fst_store(
   traitData   = traitData,
   traitSignal = traitSignal,
   traitStats  = traitStats,
